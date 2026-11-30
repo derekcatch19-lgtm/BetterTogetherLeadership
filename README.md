@@ -22,7 +22,7 @@ Most website copy is in `index.html`. Search for the section name you want to up
 
 The People Over Paperwork workshop resource area uses a simple access code in `script.js`.
 Search for `workshopAccessCodes` and add or remove codes in that list.
-The current shared codes are `SREB26` and `Culpeper26`.
+The current shared codes are `SREB26`, `Culpeper26`, and `TyeRiver26`.
 
 ## Edit Graduation Intelligence Center Update Codes
 

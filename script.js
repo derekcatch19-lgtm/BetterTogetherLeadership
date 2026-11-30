@@ -283,7 +283,7 @@ if (window.location.hash === "#people-over-paperwork") {
 }
 
 // Workshop resource access. Add new school-specific codes to this list as needed.
-const workshopAccessCodes = ["sreb26", "culpeper26"];
+const workshopAccessCodes = ["sreb26", "culpeper26", "tyeriver26"];
 const workshopAccessForm = document.querySelector("[data-workshop-access-form]");
 const workshopAccessStatus = document.querySelector("[data-workshop-access-status]");
 const workshopResourceLibrary = document.querySelector("[data-workshop-resource-library]");
