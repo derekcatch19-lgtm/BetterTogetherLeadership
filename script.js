@@ -388,6 +388,38 @@ if (galleryToggle && galleryWalk) {
   });
 }
 
+const humanChallenges = [
+  "Which feedback claim goes beyond the notes? Rewrite it using only observed evidence.",
+  "Which task would leave a learner out? Adapt it without lowering the learning target.",
+  "Which question misses the standard? Revise it so students must explain their reasoning.",
+  "Check one percentage against the spreadsheet. What might change your reteaching decision?",
+  "Which recommendation overlooks a staff constraint? Name a realistic first step and who owns it."
+];
+
+document.querySelectorAll("#ai-gallery-walk .station-panel").forEach((panel, index) => {
+  const check = document.createElement("section");
+  check.className = "passport-check";
+  check.innerHTML = `
+    <h5>Human Judgment Challenge</h5>
+    <p>${humanChallenges[index]}</p>
+    <h5>Time Savings Estimate</h5>
+    <p>Compare the same task, including setup, review and edits. Record the result in your passport.</p>
+    <div>
+      <label>Usual minutes<input type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Minutes with AI<input type="number" min="0" step="any" inputmode="decimal"></label>
+      <output aria-live="polite"></output>
+    </div>`;
+  const [usual, assisted] = check.querySelectorAll("input");
+  check.oninput = () => {
+    const delta = usual.valueAsNumber - assisted.valueAsNumber;
+    const amount = Math.abs(delta).toLocaleString("en-US", {maximumFractionDigits: 2});
+    check.querySelector("output").value =
+      !Number.isFinite(delta) || !usual.validity.valid || !assisted.validity.valid ? "" :
+      delta === 0 ? "Same time" : amount + " min " + (delta > 0 ? "saved" : "extra");
+  };
+  panel.querySelector(".station-tool-grid").after(check);
+});
+
 const stationTabs = document.querySelectorAll("[data-station-tab]");
 
 stationTabs.forEach((tab) => {

@@ -1575,6 +1575,16 @@ a {
     width: 100%;
   }
 }
+.passport-check {
+  margin: 24px 0;
+  padding: 20px;
+  border-left: 4px solid #508bca;
+  background: #edf6ff;
+}
+.passport-check > div { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.passport-check label, .passport-check output { color: #092745; font-weight: 700; }
+.passport-check input { display: block; width: 9rem; padding: 10px; margin-top: 6px; }
+.gallery-heading .button { margin: 12px 0 20px; white-space: normal; text-align: center; }
 .gallery-actions {
   display: flex;
   flex-wrap: wrap;
