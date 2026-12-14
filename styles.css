@@ -1575,3 +1575,22 @@ a {
     width: 100%;
   }
 }
+.gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 18px 0;
+  padding: 16px;
+  background: #edf6ff;
+  border-radius: 8px;
+}
+.gallery-actions a, .gallery-actions summary {
+  color: #104d80;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.gallery-actions details[open], .gallery-actions [role="status"]:not(:empty) { flex-basis: 100%; }
+.gallery-actions textarea { width: 100%; margin-top: 10px; font: inherit; }
+.gallery-actions button { white-space: normal; }

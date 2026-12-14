@@ -313,6 +313,65 @@ if (workshopAccessForm && workshopAccessStatus && workshopResourceLibrary) {
 const galleryToggle = document.querySelector("[data-gallery-toggle]");
 const galleryWalk = document.querySelector("[data-gallery-walk]");
 
+// Standalone workshop versions: no plugin files or private reference material needed.
+const workshopRoles = {
+  "Walkthrough Feedback Coach": "Act as a supportive instructional coach. Ground each Glow in observed evidence, distinguish interpretation from observation, and offer one manageable next step. Avoid ratings.",
+  "Formal Teacher Observer": "Draft an evidence-based observation for administrator review, not a final evaluation. Do not invent evidence, ratings or rubric language. Flag missing evidence and ask for the local rubric if needed.",
+  "Lesson Designer Pro": "Design a realistic timed lesson. Connect each task to the target and specify what students will say, write or produce. Include checks that guide the next teaching move.",
+  "Lesson Plan Assessment & Cognitive Rigor": "Evaluate both plans separately using the same criteria. Cite tasks, estimate Webb DOK from the thinking required, and suggest a concrete revision that preserves rigor and improves access.",
+  "SOL Teaching Companion": "Use the supplied standard as the workshop text, not a verified current code. Separate what students must know from what they must do. Pair each target with observable evidence of mastery.",
+  "Assessment Analyzer & Cognitive Rigor": "Use this workshop target: solve systems of linear equations graphically and algebraically, interpret intersections, verify solutions and apply them. Review each item for alignment, Webb DOK, accessibility and scoring. Flag missing visuals, ambiguity and invalid options. Do not assume a graph you cannot see.",
+  "Assessment Data Bot": "Analyze only attached sample files. If absent, ask for them. Check columns, duplicates, missing scores and comparability before calculating. Report counts, denominators and percentages by strand where available. Compare matched records only, omit identifiers and flag limitations. End with reteaching priorities.",
+  "PLC Discussion Prompter - Virginia SOL Edition": "Facilitate a Virginia PLC using attached sample results only. Ask for missing data rather than guessing. Separate evidence from hypotheses. Give the team questions about misconceptions, one reteaching decision and a way to check progress. Omit identifiers.",
+  "School Plan Assistant": "Coach a school improvement team. Connect each priority to the supplied evidence. Propose measurable goals, actions, owners, timelines and progress checks. Label proposed targets and do not invent baseline data.",
+  "Instructional Coaching Practice": "Facilitate a non-evaluative coaching conversation. Distinguish teacher actions from evidence of student thinking. Model observable look-fors, a reflective question and a concrete next step."
+};
+
+document.querySelectorAll(".station-tool-grid > div").forEach((tool) => {
+  const title = tool.querySelector("h5").textContent.trim();
+  const role = workshopRoles[title];
+  if (!role) return;
+  const blocks = [...tool.querySelectorAll(".prompt-block")];
+  const inputs = blocks.filter(block => /^(Beginning Prompt|Activity 1:|Lesson Plan [AB]|Walkthrough Notes|Formal Observation Notes|Lesson Information|Virginia SOL|Sample Assessment|School Improvement Scenario|Leadership Scenario)/.test(block.querySelector("h6").textContent));
+  const actions = document.createElement("div");
+  actions.className = "gallery-actions";
+  actions.innerHTML = `
+    <button type="button" class="button button-navy">Copy Complete Prompt</button>
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT &#8599;</a>
+    <details><summary>Preview prompt</summary><textarea readonly rows="8" aria-label="Complete activity prompt"></textarea></details>
+    <a download>Download Activity Guide (.txt)</a>
+    <span role="status"></span>`;
+  // Read rendered text only after the station opens, preserving line breaks.
+  const prompt = () => [role, ...inputs.map(block => block.innerText.trim())].join("\n\n");
+  const preview = actions.querySelector("details");
+  const field = actions.querySelector("textarea");
+  const status = actions.querySelector("span");
+  preview.ontoggle = () => { if (preview.open) field.value = prompt(); };
+  actions.querySelector("button").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(prompt());
+      status.textContent = "Copied. Paste into ChatGPT.";
+    } catch {
+      preview.open = true;
+      field.value = prompt();
+      field.focus();
+      field.select();
+      status.textContent = "Copy the selected text manually.";
+    }
+  };
+  const guide = actions.querySelector("[download]");
+  guide.download = title + ".txt";
+  guide.href = "#";
+  guide.onclick = () => {
+    const extras = blocks.filter(block => !inputs.includes(block)).map(block => block.innerText);
+    const text = ["People Over Paperwork", title, "Use sample data only. Paste the complete prompt into ChatGPT. For data activities attach your sample spreadsheets first.", prompt(), ...extras].join("\n\n");
+    const url = URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"}));
+    guide.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+  inputs[0].before(actions);
+});
+
 if (galleryToggle && galleryWalk) {
   galleryToggle.addEventListener("click", () => {
     const willOpen = galleryWalk.hidden;
