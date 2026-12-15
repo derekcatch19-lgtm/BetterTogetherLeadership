@@ -1,3 +1,22 @@
+.compass-layout { display:grid; grid-template-columns: minmax(180px, 26%) 1fr; gap: 5%; align-items:center; }
+.compass-layout img { mix-blend-mode:multiply; }
+.products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:32px 0 64px; align-items:start; }
+.product { padding:26px; border:1px solid #cfdfef; border-top:4px solid #599bd2; border-radius:8px; background:white; }
+.product h3 { color:var(--navy); font-size:1.5rem; line-height:1.25; margin:0; }
+.product ul { padding-left:20px; }
+.product details { padding:14px 0; border-block:1px solid #dce6f1; margin:20px 0; }
+.product summary { color:#165988; cursor:pointer; font-weight:700; }
+.product table { width:100%; border-collapse:collapse; font-size:.9rem; overflow-wrap:anywhere; }
+.product caption { padding:12px 0; text-align:left; }
+.product :is(th,td) { padding:8px; text-align:left; border-bottom:1px solid #dce6f1; }
+.product th { background:#eaf4fc; color:var(--navy); }
+.contact-form, .contact-form label, .contact-form select { min-width:0; max-width:100%; }
+@media(min-width:921px) { .philosophy-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:800px) {
+  .products, .compass-layout { grid-template-columns:1fr; gap:16px; }
+  .compass-layout img { width:180px; margin:16px auto 0; }
+  .product { padding:16px; }
+}
 html { scroll-padding-top: 88px; }
 .nav-shell { width: min(1380px, 95%); gap: 12px; }
 .brand { line-height: 1.1; font-size: 17px; white-space: nowrap; }

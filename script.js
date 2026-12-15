@@ -551,6 +551,14 @@ stationTabs.forEach((tab) => {
 });
 
 const contactForm = document.querySelector("[data-contact-form]");
+if (contactForm) {
+  const demo = new URLSearchParams(location.search).get("demo");
+  const option = [...contactForm.querySelectorAll("[data-demo]")].find(item => item.dataset.demo === demo);
+  if (option) {
+    option.selected = true;
+    contactForm.elements.message.placeholder = "What would you like to see during your demonstration?";
+  }
+}
 if (contactForm && location.search === "?speaking") {
   contactForm.elements.support_type.value = "Speaking engagement";
 }
