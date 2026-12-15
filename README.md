@@ -16,7 +16,7 @@ Then visit `http://localhost:8080` from this folder.
 
 ## Edit Text
 
-Edit the homepage in `index.html`. The other pages are `about.html`, `speaking.html` (presentations, workshops and Gallery Walk), `book.html` (including reviews), `resources.html`, `solutions.html` (school downloads), `media.html`, `portal.html` and `contact.html`. Shared menu labels and legacy bookmark redirects live in `navigation.js`. Page-specific styles are in `pages.css`. The AI catalog is in `script.js`.
+Edit the homepage in `index.html`. The other pages are `about.html`, `speaking.html` (presentations and public agenda), `book.html` (including reviews), `resources.html` (free prompts and templates), `solutions.html` (software demos), `media.html`, `portal.html` (Gallery Walk, workshop materials, AI ZIPs and school downloads) and `contact.html`. Shared menu labels and legacy bookmark redirects live in `navigation.js`. Page-specific styles are in `pages.css`. The AI catalog is in `script.js`.
 
 ## Edit Workshop Access Codes
 

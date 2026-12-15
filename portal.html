@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Participant Portal | Better Together Leadership</title>
+    <title>Partner Portal | Better Together Leadership</title>
     <meta
       name="description"
       content="Better Together Leadership helps school leaders build culture, use data, and apply AI through practical leadership systems."
@@ -19,16 +19,974 @@
         <div class="section-inner">
           <div class="section-heading">
             <p class="eyebrow">Better Together Leadership</p>
-            <h1 class="page-title">Participant Portal</h1>
+            <h1 class="page-title">Partner Portal</h1>
             <p>Choose your workshop or school program. Have the access code Derek shared with your team ready.</p>
           </div>
-          <div class="portal-links">
-            <a href="speaking.html#workshop-resource-library"><strong>People Over Paperwork</strong>Workshop slides, AI Gallery Walk, passport and Mission Possible.</a>
-            <a href="resources.html#ai-tools"><strong>AI Tool Library</strong>Free prompts and 14 workshop ZIP downloads.</a>
-            <a href="solutions.html#gic-updates"><strong>Graduation Intelligence Center</strong>Installers, updates, video walkthrough and guides.</a>
-            <a href="solutions.html#school-tools-suite"><strong>School Leadership Tools Suite</strong>Progress trackers, assessment analysis and grade extraction.</a>
+          <nav class="portal-menu" id="portal-menu" aria-label="Partner resources" tabindex="-1">
+            <a href="#workshop-materials" aria-controls="workshop-materials"><strong>People Over Paperwork Workshop</strong>Slides, Gallery Walk, passport and Mission Possible.</a>
+            <a href="#ai-downloads" aria-controls="ai-downloads"><strong>AI Tool Downloads</strong>14 AI tool packages and setup instructions.</a>
+            <a href="#gic-updates" aria-controls="gic-updates"><strong>Graduation Intelligence Center</strong>Installers, updates, video walkthrough and guides.</a>
+            <a href="#school-tools-suite" aria-controls="school-tools-suite"><strong>School Leadership Tools Suite</strong>Progress trackers, SOL analysis and grade extraction.</a>
+          </nav>
+          <section class="tool-library" id="workshop-materials" hidden>
+            <a class="portal-back" href="#portal-menu">&larr; All portal sections</a>
+            <h2>People Over Paperwork Workshop</h2>
+              <form class="access-form" data-workshop-access-form>
+                <label>
+                  Access Code
+                  <input type="password" name="workshop_password" autocomplete="current-password" placeholder="Enter workshop code" required />
+                </label>
+                <button class="button button-navy" type="submit">Open Resources</button>
+                <p class="access-status" data-workshop-access-status aria-live="polite"></p>
+              </form>
+          <div class="workshop-resource-library" id="workshop-resource-library" data-workshop-resource-library hidden>
+            <div class="tool-library-heading">
+              <p class="eyebrow">Unlocked Workshop Area</p>
+              <h3>People Over Paperwork Resources</h3>
+              <p>
+                Explore the slide decks or go to Activities for the AI Gallery Walk and AI Build Challenge.
+              </p>
+            </div>
+            <div class="resource-folder-grid">
+              <article class="resource-folder resource-folder-wide">
+                <h4>Slides</h4>
+                <p>Open People Over Paperwork workshop slide decks.</p>
+                <div class="activity-tile-grid">
+                  <a
+                    class="activity-tile activity-tile-image slide-tile"
+                    href="https://docs.google.com/presentation/d/1YaJxCNbj2k8x5aKxDYwxheYFqGh_dPWkgOVt29-OSMk/edit?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img src="assets/people-over-paperwork-slides.png" alt="People Over Paperwork workshop slide graphic" />
+                    <span>
+                      <span class="activity-tile-kicker">Slide Deck</span>
+                      <strong>People Over Paperwork</strong>
+                      <em>Reclaim Time. Reinvest in People.</em>
+                    </span>
+                  </a>
+                  <a
+                    class="activity-tile activity-tile-image slide-tile"
+                    href="https://docs.google.com/presentation/d/1iCF_GzAV4QGQr2hM5XrcnOrExMnFYQIfCkMP8GUK5Wo/edit?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img src="assets/behind-ai-curtain-slides.png" alt="Behind the AI Curtain slide deck graphic" />
+                    <span>
+                      <span class="activity-tile-kicker">Slide Deck</span>
+                      <strong>Behind the AI Curtain</strong>
+                      <em>Choose the Right Tool</em>
+                    </span>
+                  </a>
+                </div>
+              </article>
+              <article class="resource-folder resource-folder-wide">
+                <h4>Activities</h4>
+                <p>Open hands-on workshop activities for participants.</p>
+                <div class="activity-tile-grid">
+                  <button class="activity-tile gallery-tile" type="button" data-gallery-toggle aria-expanded="false" aria-controls="ai-gallery-walk">
+                    <span class="activity-tile-kicker">Activity</span>
+                    <strong>AI Gallery Walk</strong>
+                    <span>Five practical stations for feedback, lessons, standards, data, and leadership.</span>
+                  </button>
+                  <a
+                    class="activity-tile activity-tile-image"
+                    href="https://docs.google.com/presentation/d/1WjLJRVGwKReTMPk1r3IP-4cXLw2YZf8ghzCgG18ek9E/edit?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img src="assets/ai-build-mission-possible.png" alt="AI Mission Possible activity graphic" />
+                    <span>
+                      <span class="activity-tile-kicker">Slide Deck</span>
+                      <strong>AI Build Challenge</strong>
+                      <em>Mission Possible</em>
+                    </span>
+                  </a>
+                </div>
+              </article>
+              <article class="resource-folder">
+                <h4>Sample Data Files</h4>
+                <p>Use these files during Station 4 for benchmark and growth analysis.</p>
+                <a href="assets/workshop-resources/biology-pre-test-performance-matters-sample.xlsx" download>Biology Pre-Test</a>
+                <a href="assets/workshop-resources/biology-benchmark1-performance-matters-sample.xlsx" download>Biology Benchmark 1</a>
+                <a href="assets/workshop-resources/biology-sol-posttest-performance-matters-sample.xlsx" download>Biology SOL Post-Test</a>
+              </article>
+            </div>
+
+            <section class="gallery-walk" id="ai-gallery-walk" aria-labelledby="gallery-walk-title" data-gallery-walk hidden>
+              <div class="gallery-heading">
+                <p class="eyebrow">AI Gallery Walk Activity</p>
+                <h3 id="gallery-walk-title">Five Stations for Reclaiming Time</h3>
+                <p>
+                  Choose an activity, copy the complete prompt, then paste it into a new ChatGPT chat.
+                  Try a follow-up in the same chat and compare results with a partner. Use only sample data.
+                </p>
+                <a class="button button-navy" href="assets/workshop-resources/gallery-walk-passport.pdf" download>Download Gallery Walk Passport (fillable PDF)</a>
+              </div>
+              <div class="station-tabs" role="tablist" aria-label="AI Gallery Walk Stations">
+                <button class="station-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="station-1" id="station-tab-1" data-station-tab="station-1">Station 1: Better Feedback</button>
+                <button class="station-tab" type="button" role="tab" aria-selected="false" aria-controls="station-2" id="station-tab-2" data-station-tab="station-2">Station 2: Better Lessons</button>
+                <button class="station-tab" type="button" role="tab" aria-selected="false" aria-controls="station-3" id="station-tab-3" data-station-tab="station-3">Station 3: Standards &amp; Assessments</button>
+                <button class="station-tab" type="button" role="tab" aria-selected="false" aria-controls="station-4" id="station-tab-4" data-station-tab="station-4">Station 4: Data Conversations</button>
+                <button class="station-tab" type="button" role="tab" aria-selected="false" aria-controls="station-5" id="station-tab-5" data-station-tab="station-5">Station 5: Better Leadership</button>
+              </div>
+
+              <article class="station-panel" id="station-1" role="tabpanel" aria-labelledby="station-tab-1">
+                <div class="station-header"><span>7 Minutes</span><h4>Station 1: Better Feedback for Teachers</h4></div>
+                <p><strong>Mission:</strong> Turn quick classroom walkthrough notes into meaningful, growth-focused instructional feedback that supports teachers while saving administrators valuable time.</p>
+                <div class="station-tool-grid">
+                  <div>
+                    <h5>Walkthrough Feedback Coach</h5>
+                    <p><strong>Purpose:</strong> Turn quick classroom walkthrough notes into meaningful, growth-focused instructional feedback that supports teachers while saving administrators valuable time.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please take my walkthrough notes below and generate professional walkthrough feedback focused on student engagement.</p>
+                      <p>Include:</p>
+                      <ul>
+                        <li>Celebrations</li>
+                        <li>Instructional strengths</li>
+                        <li>Evidence observed</li>
+                        <li>One reflective question</li>
+                        <li>One actionable next step</li>
+                        <li>An encouraging closing statement</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Walkthrough Notes</h6>
+                      <p>Teacher: Mrs. Emily Carter<br />Course: Algebra I<br />Walkthrough Focus: Student Engagement</p>
+                      <p>9:18-9:28 walkthrough</p>
+                      <ul>
+                        <li>Learning target posted and referenced</li>
+                        <li>Bell ringer started immediately</li>
+                        <li>Students working collaboratively in pairs</li>
+                        <li>18 of 21 students actively engaged</li>
+                        <li>Teacher circulating and checking for understanding</li>
+                        <li>Students explaining thinking to partners</li>
+                        <li>Academic vocabulary heard: slope, intercept, substitute</li>
+                        <li>One group briefly off task; teacher redirected quickly</li>
+                        <li>Most questions were procedural</li>
+                        <li>Only two higher-order questions observed</li>
+                        <li>Several students waited for teacher before attempting the next problem</li>
+                        <li>Exit ticket aligned with lesson objective</li>
+                        <li>Positive classroom climate</li>
+                        <li>Students respectful and comfortable asking questions</li>
+                        <li>Consider increasing opportunities for students to justify reasoning before teacher assistance</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Create a short email to the teacher that shares this feedback in a conversational, encouraging, and coaching-focused tone.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>What are two or three high-impact coaching questions I could ask during a five-minute follow-up conversation with this teacher?</p>
+                    </div>
+                  </div>
+                  <div>
+                    <h5>Formal Teacher Observer</h5>
+                    <p><strong>Purpose:</strong> Generate a comprehensive formal observation aligned to the Virginia Uniform Performance Standards from your classroom observation notes.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please take my classroom observation notes below and provide professional comments aligned to all eight Virginia Uniform Performance Standards.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Formal Observation Notes</h6>
+                      <p>Teacher: Mr. Michael Reynolds<br />Course: Biology I</p>
+                      <p>Learning target posted: Students will compare photosynthesis and cellular respiration using evidence from today's lab.</p>
+                      <ul>
+                        <li>Teacher reviewed lesson objective and success criteria.</li>
+                        <li>Bell ringer connected previous learning.</li>
+                        <li>Materials organized before students entered.</li>
+                        <li>Teacher modeled lab expectations clearly.</li>
+                        <li>Students worked collaboratively in groups of four with assigned roles.</li>
+                        <li>Students used academic vocabulary: chlorophyll, glucose, ATP, carbon dioxide, oxygen.</li>
+                        <li>Teacher circulated consistently and checked for understanding.</li>
+                        <li>Teacher used questioning to uncover misconceptions.</li>
+                        <li>Students justified responses using evidence from their lab.</li>
+                        <li>Teacher redirected misconceptions about ATP production.</li>
+                        <li>Nearly all students actively engaged.</li>
+                        <li>Positive classroom culture.</li>
+                        <li>Students respectful and comfortable asking questions.</li>
+                        <li>Exit ticket aligned with today's learning target.</li>
+                      </ul>
+                      <p>Possible growth areas:</p>
+                      <ul>
+                        <li>Increase opportunities for student-led questioning.</li>
+                        <li>Provide enrichment opportunities for advanced learners.</li>
+                        <li>Increase structured student reflection before whole-group discussion.</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Add more depth to the comments by including additional evidence from the observation and explaining the instructional impact.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Design a post-observation conference agenda based on this observation.</p>
+                      <p>Include:</p>
+                      <ul>
+                        <li>Celebrations</li>
+                        <li>Reflective questions</li>
+                        <li>Coaching conversation</li>
+                        <li>Areas for continued growth</li>
+                        <li>Agreed-upon next steps</li>
+                      </ul>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>What are the strongest coaching points I should discuss during the post-observation conference?</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="reflection">
+                  <p><strong>Reflection:</strong> Discuss with your partner:</p>
+                  <ul>
+                    <li>Which tool would save you the most time?</li>
+                    <li>How could these tools improve the quality of your feedback?</li>
+                    <li>How could AI allow you to spend more time coaching and less time writing?</li>
+                    <li>What would you still personalize before sharing feedback with a teacher?</li>
+                  </ul>
+                  <p><strong>People Over Paperwork Reflection:</strong> If this station saved you 30 minutes every week, how would you reinvest that time in your teachers or students?</p>
+                </div>
+              </article>
+
+              <article class="station-panel" id="station-2" role="tabpanel" aria-labelledby="station-tab-2" hidden>
+                <div class="station-header"><span>7 Minutes</span><h4>Station 2: Building Better Lessons</h4></div>
+                <p><strong>Mission:</strong> Great instruction begins with great planning. These AI tools help teachers create engaging, standards-aligned lessons and serve as an instructional coach by evaluating lesson quality before students ever walk into the classroom.</p>
+                <div class="prompt-block station-outcomes">
+                  <h6>By the end of this station, you will:</h6>
+                  <ul>
+                    <li>Create a complete Virginia SOL lesson.</li>
+                    <li>Evaluate two lesson plans for rigor and instructional quality.</li>
+                    <li>Discover how AI can strengthen planning while preserving teacher creativity.</li>
+                  </ul>
+                </div>
+                <div class="station-tool-grid">
+                  <div>
+                    <h5>Lesson Designer Pro</h5>
+                    <p><strong>Purpose:</strong> Create engaging, standards-aligned Virginia lesson plans that include best instructional practices, differentiation, formative assessment, and student engagement.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Create a complete Virginia SOL lesson plan using the information below.</p>
+                      <p>Include:</p>
+                      <ul>
+                        <li>Learning Target</li>
+                        <li>Essential Question</li>
+                        <li>Success Criteria</li>
+                        <li>Bell Ringer</li>
+                        <li>Vocabulary</li>
+                        <li>Direct Instruction (I Do)</li>
+                        <li>Guided Practice (We Do)</li>
+                        <li>Independent Practice (You Do)</li>
+                        <li>Formative Assessment</li>
+                        <li>Exit Ticket</li>
+                        <li>Differentiation</li>
+                        <li>Extension Activities</li>
+                        <li>Student Reflection</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Lesson Information</h6>
+                      <p>Course: Algebra I</p>
+                      <p>Virginia SOL: A.4 - The student will solve systems of linear equations in two variables using graphing and algebraic methods.</p>
+                      <p>Lesson Topic: Solving Systems of Equations by Graphing</p>
+                      <p>Class Length: 90 Minutes</p>
+                      <p>Student Needs:</p>
+                      <ul>
+                        <li>Mixed ability classroom</li>
+                        <li>Three students receive accommodations</li>
+                        <li>Two English Learners</li>
+                        <li>Several students need additional opportunities for mathematical discourse</li>
+                        <li>One student requires enrichment opportunities</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Revise this lesson to increase student engagement and collaborative learning opportunities.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Suggest three formative assessment strategies I can use throughout the lesson to check for understanding.</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Create differentiated supports for struggling learners and enrichment activities for students who master the content early.</p>
+                    </div>
+                  </div>
+                  <div>
+                    <h5>Lesson Plan Assessment &amp; Cognitive Rigor</h5>
+                    <p><strong>Purpose:</strong> Evaluate lesson plans for standards alignment, rigor, student engagement, instructional flow, cognitive demand, differentiation, and overall lesson effectiveness.</p>
+                    <div class="prompt-block">
+                      <h6>Activity 1: Evaluate Lesson Plan A</h6>
+                      <p>Please evaluate the lesson plan below.</p>
+                      <p>Analyze:</p>
+                      <ul>
+                        <li>Standards Alignment</li>
+                        <li>Learning Target</li>
+                        <li>Student Engagement</li>
+                        <li>Instructional Rigor</li>
+                        <li>Depth of Knowledge</li>
+                        <li>Formative Assessment</li>
+                        <li>Student Discourse</li>
+                        <li>Differentiation</li>
+                        <li>Overall Lesson Effectiveness</li>
+                      </ul>
+                      <p>Provide strengths, areas for improvement, and specific recommendations.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Lesson Plan A</h6>
+                      <p>Teacher: Mrs. Ashley Roberts<br />Course: Algebra I<br />Lesson Length: 90 Minutes</p>
+                      <p>Virginia SOL: A.4 - Solve systems of linear equations in two variables using graphing and algebraic methods.</p>
+                      <p><strong>Learning Target:</strong> I can solve systems of equations by graphing and explain why the point of intersection represents the solution.</p>
+                      <p><strong>Essential Question:</strong> How can multiple methods be used to determine whether two relationships share the same solution?</p>
+                      <p><strong>Success Criteria:</strong></p>
+                      <ul>
+                        <li>Solve systems using graphing.</li>
+                        <li>Explain mathematical reasoning.</li>
+                        <li>Compare multiple solution methods.</li>
+                        <li>Defend answers using evidence.</li>
+                      </ul>
+                      <p><strong>Bell Ringer:</strong> Students analyze two graphs and predict where they will intersect. Students complete a Turn and Talk discussing: "What do you notice?" and "What do you wonder?"</p>
+                      <p><strong>Direct Instruction (I Do):</strong> Teacher models solving one system using Desmos while thinking aloud. Students predict each next step before it is completed.</p>
+                      <p><strong>Guided Practice (We Do):</strong> Students solve progressively more difficult systems with partners. Teacher circulates asking probing questions instead of providing answers.</p>
+                      <p><strong>Collaborative Learning (You Do Together):</strong> Groups solve a real-world ticket sales problem. Students create chart paper explaining their mathematical process, supporting evidence, and why their solution works. Groups participate in a gallery walk and provide peer feedback.</p>
+                      <p><strong>Checks for Understanding:</strong></p>
+                      <ul>
+                        <li>Whiteboards</li>
+                        <li>Poll Everywhere</li>
+                        <li>Teacher questioning</li>
+                        <li>Peer feedback</li>
+                        <li>Exit Ticket</li>
+                      </ul>
+                      <p><strong>Differentiation Supports:</strong> Graphic organizers, color-coded graphs, and sentence stems.</p>
+                      <p><strong>Extensions:</strong> Three-variable systems and students create their own real-world application.</p>
+                      <p><strong>Assessment:</strong> Students complete an exit ticket requiring them to solve, explain, and defend reasoning.</p>
+                      <p><strong>Reflection:</strong> Students complete "I used to think..." and "Now I think..."</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Quick Reflection</h6>
+                      <ul>
+                        <li>What strengths did ChatGPT identify?</li>
+                        <li>Was there anything you had not considered?</li>
+                        <li>What suggestions could make an already strong lesson even better?</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Activity 2: Evaluate Lesson Plan B</h6>
+                      <p>The complete prompt evaluates both lessons separately.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Lesson Plan B</h6>
+                      <p>Teacher: Mr. Jason Miller<br />Course: Algebra I<br />Lesson Length: 90 Minutes</p>
+                      <p>Virginia SOL: A.4</p>
+                      <p><strong>Learning Target:</strong> Students will learn systems of equations.</p>
+                      <p><strong>Bell Ringer:</strong> Finish yesterday's homework.</p>
+                      <p><strong>Direct Instruction:</strong> Teacher lectures using PowerPoint for approximately 35 minutes. Students copy notes into their notebooks. Teacher demonstrates four examples while students watch.</p>
+                      <p><strong>Guided Practice:</strong> Teacher completes two additional examples with the class. Students volunteer answers when called upon.</p>
+                      <p><strong>Independent Practice:</strong> Students complete twenty textbook problems independently.</p>
+                      <p><strong>Student Engagement:</strong> Students raise their hand if they need assistance.</p>
+                      <p><strong>Checks for Understanding:</strong> Teacher asks, "Does everyone understand?"</p>
+                      <p><strong>Assessment:</strong> Students solve one system of equations for an exit ticket.</p>
+                      <p><strong>Differentiation:</strong> Students who finish early complete additional textbook problems. Students needing help may ask the teacher.</p>
+                      <p><strong>Closure:</strong> Teacher reminds students homework is due tomorrow.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Quick Reflection</h6>
+                      <ul>
+                        <li>What concerns did ChatGPT identify?</li>
+                        <li>Which instructional areas need the greatest improvement?</li>
+                        <li>How would the student experience differ between Lesson A and Lesson B?</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Compare Lesson Plan A and Lesson Plan B.</p>
+                      <p>Which lesson demonstrates stronger alignment, engagement, rigor, and instructional effectiveness?</p>
+                      <p>Use specific evidence from each lesson to support your analysis.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Rewrite Lesson Plan B so it reflects high-quality instructional practices while remaining realistic for a 90-minute Algebra I lesson.</p>
+                      <p>Keep the same Virginia SOL and lesson topic.</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>If you conducted a classroom walkthrough during each lesson, what instructional evidence would you likely observe in Lesson A versus Lesson B?</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="reflection">
+                  <p><strong>Reflection:</strong> Discuss with your partner:</p>
+                  <ul>
+                    <li>Which tool would save you more planning time?</li>
+                    <li>Which lesson would you rather experience as a student?</li>
+                    <li>Which improvements had the greatest impact on lesson quality?</li>
+                    <li>How could these activities support new teachers, PLCs, or instructional coaching?</li>
+                  </ul>
+                  <p><strong>People Over Paperwork Reflection:</strong> If AI could help you strengthen every lesson before it was taught, how would that improve student learning while giving you more time to focus on students instead of paperwork?</p>
+                </div>
+              </article>
+
+              <article class="station-panel" id="station-3" role="tabpanel" aria-labelledby="station-tab-3" hidden>
+                <div class="station-header"><span>7 Minutes</span><h4>Station 3: Better Standards &amp; Better Assessments</h4></div>
+                <p><strong>Mission:</strong> Great instruction begins with a deep understanding of the standard. Great assessments ensure students demonstrate the intended learning.</p>
+                <p>These AI tools help educators unpack standards, identify what students must truly know and do, and evaluate whether assessments accurately measure student learning.</p>
+                <div class="prompt-block station-outcomes">
+                  <h6>By the end of this station, you will:</h6>
+                  <ul>
+                    <li>Unpack a Virginia SOL into student-friendly learning targets.</li>
+                    <li>Evaluate whether an assessment truly measures the standard.</li>
+                    <li>Discover how AI can strengthen instruction before students are assessed.</li>
+                  </ul>
+                </div>
+                <div class="station-tool-grid">
+                  <div>
+                    <h5>SOL Teaching Companion</h5>
+                    <p><strong>Purpose:</strong> Break a Virginia SOL into clear learning targets, essential understandings, vocabulary, misconceptions, and instructional priorities.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please unpack the Virginia SOL below.</p>
+                      <p>Include:</p>
+                      <ul>
+                        <li>Student-Friendly Learning Targets</li>
+                        <li>Essential Understandings</li>
+                        <li>Academic Vocabulary</li>
+                        <li>Common Student Misconceptions</li>
+                        <li>Essential Questions</li>
+                        <li>Success Criteria</li>
+                        <li>Formative Assessment Ideas</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Virginia SOL</h6>
+                      <p>Virginia Mathematics SOL A.4</p>
+                      <p>The student will solve systems of linear equations in two variables using graphing and algebraic methods.</p>
+                      <p>The student will:</p>
+                      <ul>
+                        <li>Determine the solution to a system graphically.</li>
+                        <li>Interpret the meaning of the point of intersection.</li>
+                        <li>Verify solutions.</li>
+                        <li>Apply systems of equations to solve practical problems.</li>
+                      </ul>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Create three student-friendly "I Can" statements from this standard.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>What misconceptions do students commonly have when learning this standard, and how can teachers proactively address them?</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Design three engaging classroom activities that would help students master this standard.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Quick Reflection</h6>
+                      <ul>
+                        <li>What part of the standard did ChatGPT emphasize?</li>
+                        <li>Were there misconceptions you had not considered?</li>
+                        <li>How could this improve collaborative planning during PLCs?</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div>
+                    <h5>Assessment Analyzer &amp; Cognitive Rigor</h5>
+                    <p><strong>Purpose:</strong> Evaluate teacher-created assessments for alignment, cognitive demand, rigor, and balance to ensure students are being assessed on the intended learning.</p>
+                    <div class="prompt-block">
+                      <h6>Challenge</h6>
+                      <p>This assessment intentionally includes both strengths and weaknesses.</p>
+                      <p>Before asking AI to evaluate it, discuss with your partner:</p>
+                      <ul>
+                        <li>Which questions appear well aligned?</li>
+                        <li>Which questions seem weak?</li>
+                        <li>Which questions require deeper thinking?</li>
+                      </ul>
+                      <p>Then compare your observations with ChatGPT's analysis.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please evaluate the assessment below.</p>
+                      <p>Analyze:</p>
+                      <ul>
+                        <li>Alignment to the Virginia SOL</li>
+                        <li>Standards Coverage</li>
+                        <li>Cognitive Demand (Depth of Knowledge)</li>
+                        <li>Balance of Question Types</li>
+                        <li>Student Thinking Required</li>
+                        <li>Instructional Rigor</li>
+                        <li>Potential Gaps</li>
+                      </ul>
+                      <p>Provide strengths, areas for improvement, and specific recommendations.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Sample Assessment</h6>
+                      <p>Algebra I Quiz<br />Virginia SOL A.4<br />Systems of Linear Equations</p>
+                      <p>Directions: Answer all questions. Show your work where appropriate.</p>
+                      <ol>
+                        <li>Solve the following system by graphing: y = 2x + 3 and y = -x + 6. (4 points)</li>
+                        <li>Solve the system algebraically: 2x + y = 8 and x - y = 1. (4 points)</li>
+                        <li>What is the definition of a system of linear equations? (2 points)</li>
+                        <li>Circle the point where the two lines intersect. Graph provided. A. (2,1) B. (1,4) C. (3,5) D. (0,2). (2 points)</li>
+                        <li>Which of the following is an example of slope? A. x + y = 4 B. y = 3x + 2 C. (4,5) D. x^2 + y^2 = 9. (2 points)</li>
+                        <li>A concert sold adult tickets for $12 and student tickets for $8. 150 total tickets were sold for $1,520. Write and solve a system of equations to determine how many adult and student tickets were sold. Show all work. (6 points)</li>
+                        <li>Explain why the point of intersection represents the solution to a system of equations. Use mathematical evidence to support your answer. (4 points)</li>
+                        <li>Which solving method is ALWAYS the best method? A. Graphing B. Substitution C. Elimination D. There is always one correct method. (2 points)</li>
+                        <li>True or False: A system of equations always has exactly one solution. (1 point)</li>
+                        <li>Draw a picture that represents two intersecting lines. (2 points)</li>
+                        <li>Extra Credit: Write three interesting facts about famous mathematicians. (+3 points)</li>
+                      </ol>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Identify which questions are well aligned to the Virginia SOL and which questions should be revised or removed.</p>
+                      <p>Explain your reasoning for each.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Rewrite this assessment so every question aligns to the intended Virginia SOL and includes an appropriate balance of procedural fluency, conceptual understanding, application, and mathematical reasoning.</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Classify each assessment question using Webb's Depth of Knowledge (DOK).</p>
+                      <p>Explain why each question fits that level and identify where additional rigor is needed.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="reflection">
+                  <p><strong>Station Reflection:</strong> Discuss with your partner:</p>
+                  <ul>
+                    <li>Which tool would you use more often?</li>
+                    <li>What surprised you most about ChatGPT's analysis?</li>
+                    <li>Were there assessment questions you initially thought were strong but actually missed the intent of the standard?</li>
+                    <li>How could these tools improve common assessments developed during PLC meetings?</li>
+                  </ul>
+                  <p><strong>People Over Paperwork Reflection:</strong> How could using AI to unpack standards and evaluate assessments before instruction begins improve student learning while saving teachers valuable planning time?</p>
+                  <p><strong>Better Together Challenge:</strong> Think about one assessment you use every year. Does it truly measure the intent of the standard? Are students explaining their thinking or simply recalling information? Is there an appropriate balance of procedural fluency, conceptual understanding, and application? How could these AI tools help strengthen that assessment before your students ever take it?</p>
+                </div>
+              </article>
+
+              <article class="station-panel" id="station-4" role="tabpanel" aria-labelledby="station-tab-4" hidden>
+                <div class="station-header"><span>7 Minutes</span><h4>Station 4: Better Data Conversations</h4></div>
+                <p><strong>Mission:</strong> Turn assessment data into meaningful instructional decisions.</p>
+                <p>These AI tools help educators quickly identify trends, prioritize instructional needs, organize intervention groups, and create actionable next steps from assessment data.</p>
+                <div class="prompt-block station-outcomes">
+                  <h6>By the end of this station, you will:</h6>
+                  <ul>
+                    <li>Analyze benchmark or assessment data.</li>
+                    <li>Identify instructional priorities.</li>
+                    <li>Develop intervention groups.</li>
+                    <li>Generate reteaching strategies.</li>
+                    <li>Prepare for productive PLC conversations.</li>
+                  </ul>
+                </div>
+                <p>Attach one sample spreadsheet in ChatGPT before sending either prompt, or all three for growth comparisons. Keep the same chat for the PLC discussion.</p>
+                <div class="download-strip">
+                  <a href="assets/workshop-resources/biology-pre-test-performance-matters-sample.xlsx" download>Download Biology Pre-Test</a>
+                  <a href="assets/workshop-resources/biology-benchmark1-performance-matters-sample.xlsx" download>Download Biology Benchmark</a>
+                  <a href="assets/workshop-resources/biology-sol-posttest-performance-matters-sample.xlsx" download>Download Biology SOL Post-Test</a>
+                </div>
+                <div class="station-tool-grid">
+                  <div>
+                    <h5>Assessment Data Bot</h5>
+                    <p><strong>Purpose:</strong> Analyze assessment data and transform it into actionable instructional recommendations.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please analyze the assessment data I uploaded.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Upload These Sample Files</h6>
+                      <p>Upload:</p>
+                      <ul>
+                        <li>Biology Pre-Test</li>
+                        <li>Biology Benchmark</li>
+                        <li>Biology SOL Post-Test</li>
+                      </ul>
+                      <p>Participants can upload one file or all three to compare growth.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Identify the greatest student strengths and the highest-priority instructional needs.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Create intervention groups and recommend instructional strategies for each group.</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Compare the pre-test, benchmark, and post-test.</p>
+                      <p>Highlight student growth, remaining learning gaps, and instructional trends.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Quick Reflection</h6>
+                      <ul>
+                        <li>What trends surprised you?</li>
+                        <li>Which skills need immediate attention?</li>
+                        <li>How could this save time during data meetings?</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div>
+                    <h5>PLC Discussion Prompter - Virginia SOL Edition</h5>
+                    <p><strong>Purpose:</strong> Transform assessment data into productive PLC conversations focused on improving instruction and student learning.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please use the assessment data I uploaded to create a PLC discussion.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Use the Same Uploaded Files</h6>
+                      <p>Use the same uploaded assessment files from the previous activity.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Create a 45-minute PLC agenda based on these assessment results.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>What are the biggest misconceptions students have, and what instructional strategies should teachers consider during reteaching?</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Develop a two-week reteaching plan and identify evidence teachers should collect to monitor student progress.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="reflection">
+                  <p><strong>Station Reflection:</strong> Discuss with your partner:</p>
+                  <ul>
+                    <li>Which tool would you use first after giving a benchmark assessment?</li>
+                    <li>How could these tools improve the quality of your PLC meetings?</li>
+                    <li>What instructional decisions became clearer after using AI?</li>
+                    <li>How could these tools reduce the amount of time spent preparing for data meetings?</li>
+                  </ul>
+                  <p><strong>People Over Paperwork Reflection:</strong> If AI could prepare your benchmark analysis, intervention groups, and PLC agenda in just a few minutes, how would you reinvest that time to better support teachers and students?</p>
+                  <p><strong>Better Together Challenge:</strong> Imagine tomorrow is your PLC meeting. Instead of spending the first 30 minutes sorting through spreadsheets, you already have performance trends, student growth analysis, suggested intervention groups, priority standards, reteaching strategies, and a ready-to-use PLC agenda. How would that change the conversation?</p>
+                </div>
+              </article>
+
+              <article class="station-panel" id="station-5" role="tabpanel" aria-labelledby="station-tab-5" hidden>
+                <div class="station-header"><span>7 Minutes</span><h4>Station 5: Better Leadership</h4></div>
+                <p><strong>Mission:</strong> Great schools improve through intentional leadership - not just more meetings.</p>
+                <p>These AI tools help school leaders analyze instructional needs, develop action plans, strengthen walkthroughs, and focus coaching conversations around what matters most.</p>
+                <div class="prompt-block station-outcomes">
+                  <h6>By the end of this station, you will:</h6>
+                  <ul>
+                    <li>Create a leadership action plan.</li>
+                    <li>Identify instructional priorities.</li>
+                    <li>Develop walkthrough look-fors.</li>
+                    <li>Generate coaching questions.</li>
+                    <li>Discover how AI can strengthen instructional leadership.</li>
+                  </ul>
+                </div>
+                <div class="station-tool-grid">
+                  <div>
+                    <h5>School Plan Assistant</h5>
+                    <p><strong>Purpose:</strong> Develop improvement plans, testing plans, leadership action plans, and implementation timelines aligned to school priorities.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please help me develop a school improvement action plan using the information below.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>School Improvement Scenario</h6>
+                      <p>School: Jefferson High School</p>
+                      <p>Enrollment: 1,120 Students</p>
+                      <p><strong>Recent Benchmark Results:</strong></p>
+                      <ul>
+                        <li>Reading proficiency: 72%</li>
+                        <li>Mathematics proficiency: 61%</li>
+                        <li>Biology proficiency: 67%</li>
+                      </ul>
+                      <p><strong>Walkthrough Trends:</strong></p>
+                      <ul>
+                        <li>Students are generally engaged during direct instruction.</li>
+                        <li>Student discourse is inconsistent across classrooms.</li>
+                        <li>Teachers frequently ask procedural questions rather than higher-order questions.</li>
+                        <li>Formative assessment strategies vary greatly between classrooms.</li>
+                        <li>Learning targets are posted in nearly every classroom but are not consistently referenced during instruction.</li>
+                      </ul>
+                      <p><strong>Teacher Feedback:</strong></p>
+                      <ul>
+                        <li>Teachers would like additional support with questioning strategies.</li>
+                        <li>PLC meetings often focus more on logistics than instructional planning.</li>
+                        <li>New teachers need additional coaching on lesson design.</li>
+                      </ul>
+                      <p><strong>School Goal:</strong> Increase student engagement, academic discourse, and instructional rigor while improving mathematics achievement.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Develop a 30-day leadership action plan with specific weekly priorities.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Identify the three highest-impact leadership actions that would improve instruction across the school.</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Create an agenda for a leadership team meeting focused on implementing this improvement plan.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Quick Reflection</h6>
+                      <ul>
+                        <li>Would this help your leadership team stay focused?</li>
+                        <li>Which recommendation surprised you?</li>
+                        <li>What actions would you implement first?</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div>
+                    <h5>Instructional Coaching Practice</h5>
+                    <p><strong>Purpose:</strong> Develop a shared instructional vision by identifying evidence of high-quality instruction and strengthening coaching conversations.</p>
+                    <div class="prompt-block">
+                      <h6>Beginning Prompt</h6>
+                      <p>Please help me identify instructional priorities and develop walkthrough look-fors using the information below.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Leadership Scenario</h6>
+                      <p>Recent classroom walkthroughs revealed several instructional trends.</p>
+                      <p><strong>Observed Strengths:</strong></p>
+                      <ul>
+                        <li>Positive classroom relationships</li>
+                        <li>Respectful learning environments</li>
+                        <li>Learning targets posted in most classrooms</li>
+                        <li>Teachers consistently circulate during independent work</li>
+                      </ul>
+                      <p><strong>Areas for Growth:</strong></p>
+                      <ul>
+                        <li>Limited student-to-student discussion</li>
+                        <li>Most questioning remains teacher-directed</li>
+                        <li>Students rarely explain or justify their thinking</li>
+                        <li>Inconsistent formative assessment practices</li>
+                        <li>Limited opportunities for productive struggle</li>
+                        <li>Closure activities are often rushed or omitted</li>
+                      </ul>
+                      <p><strong>Leadership Goal:</strong> Develop a consistent instructional focus across the school that increases student engagement, academic discourse, and deeper thinking.</p>
+                    </div>
+                    <div class="prompt-block">
+                      <h6>Follow-Up Prompt #1</h6>
+                      <p>Develop a walkthrough observation tool focused on these instructional priorities.</p>
+                      <h6>Follow-Up Prompt #2</h6>
+                      <p>Create five coaching questions I could use during post-walkthrough conversations with teachers.</p>
+                      <h6>Follow-Up Prompt #3</h6>
+                      <p>Develop a faculty professional learning session that addresses these instructional needs.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="reflection">
+                  <p><strong>Station Reflection:</strong> Discuss with your partner.</p>
+                  <ul>
+                    <li>Which leadership tool would you use first?</li>
+                    <li>How could these tools improve your instructional leadership?</li>
+                    <li>Which recommendation would have the greatest impact on teaching and learning?</li>
+                    <li>How could AI reduce time spent preparing for meetings while increasing time spent coaching teachers?</li>
+                  </ul>
+                  <p><strong>People Over Paperwork Reflection:</strong> If AI helped you spend less time writing plans and preparing meetings, how could you reinvest that time to better support teachers and students?</p>
+                  <p><strong>Better Together Challenge:</strong> Imagine tomorrow morning. Instead of spending an hour creating school improvement plans, leadership meeting agendas, walkthrough focus documents, coaching questions, and professional development plans, they're already waiting for you. What could you do with that extra hour?</p>
+                </div>
+              </article>
+            </section>
           </div>
-          <p>Need your code? <a href="contact.html">Contact Derek</a></p>
+          </section>
+          <section class="tool-library" id="ai-downloads" hidden>
+            <a class="portal-back" href="#portal-menu">&larr; All portal sections</a>
+            <h2>AI Tool Downloads</h2>
+            <ul>
+              <li>For a take-home ZIP, enter your People Over Paperwork code below. In a compatible app, use its plugin import option if available. Otherwise unzip the package and open SKILL.md inside the skills folder with a text editor. Copy the instructions into your chat.</li>
+              <li>Participant editions omit school attachments. Supply approved rubrics or reference text when needed.</li>
+            </ul>
+            <form class="access-form" id="ai-access">
+              <label>Workshop access code<input type="password" name="code" autocomplete="current-password" required maxlength="128"></label>
+              <button type="submit" class="button button-navy">Unlock ZIP Downloads</button>
+              <p role="status"></p>
+            </form>
+            <div id="ai-catalog" hidden></div>
+          </section>
+          <section class="tool-library gic-updates" id="gic-updates" aria-labelledby="gic-updates-title" hidden>
+            <div class="tool-library-heading">
+              <p class="eyebrow">Graduation Intelligence Center</p>
+              <h3 id="gic-updates-title">Version 2.0 Downloads</h3>
+              <a class="portal-back" href="#portal-menu">&larr; All portal sections</a>
+              <p>
+                Approved schools can download a complete portable installation
+                or update an existing Graduation Intelligence Center installation.
+                Both downloads require the school access code provided by Better
+                Together Leadership.
+              </p>
+            </div>
+            <div class="gic-update-layout">
+              <article class="gic-update-card">
+                <h4>About the Graduation Intelligence Center</h4>
+                <p>
+                  The Graduation Intelligence Center is a secure, locally
+                  operated student graduation tracking system designed for
+                  school counselors and administrators. It combines assessment
+                  results, transcripts, verified credits, credentials,
+                  readiness indicators, and local graduation requirements into
+                  clear student profiles and class grids.
+                </p>
+                <p>
+                  The system helps schools identify missing requirements,
+                  monitor retesting needs, create graduation agreements and
+                  checklists, resolve unmatched records, and generate Excel and
+                  PDF reports. School data remains on the school-controlled
+                  computer or district server and is not sent to the developer,
+                  cloud analytics, or external AI services.
+                </p>
+                <p>
+                  The program is currently being piloted with school divisions
+                  to evaluate usability, data accuracy, reporting, and local
+                  implementation.
+                </p>
+              </article>
+              <article class="gic-update-card">
+                <h4>Choose the Correct Download</h4>
+                <p>
+                  <strong>New schools:</strong> Download the Version 2.0 RC8.32
+                  Portable Full Install package. This includes the files needed
+                  for a new portable installation.
+                </p>
+                <p>
+                  <strong>Existing schools:</strong> Download the Version 2.0
+                  RC8.32 Update package and follow the steps below. This package is
+                  for schools that already have the Graduation Intelligence
+                  Center installed.
+                </p>
+                <p><strong>RC8.32 update focus:</strong> Resolves transcript and score-history issues to support more accurate student records and graduation planning.</p>
+                <ol class="update-steps">
+                  <li>Close the Graduation Intelligence Center and its black server window.</li>
+                  <li>Download the <strong>Version 2.0 RC8.32 Update for Existing Schools ZIP</strong>.</li>
+                  <li>Open the ZIP in File Explorer.</li>
+                  <li>Select everything inside with Ctrl+A.</li>
+                  <li>Drag those items into the existing Graduation Intelligence Center folder containing application, runtime, and school_data.</li>
+                  <li>Choose <strong>Replace the files in the destination</strong>.</li>
+                  <li>Do <strong>not</strong> delete or replace the school_data folder.</li>
+                  <li>Restart using <strong>Start Graduation Intelligence Center.bat</strong>.</li>
+                  <li>Open <strong>Release Notes</strong> and confirm the Version 2.0 RC8.32 release.</li>
+                </ol>
+                <div class="gic-video">
+                  <h5>How to Install a GIC Update</h5>
+                  <p>Watch this step-by-step walkthrough before updating an existing school installation.</p>
+                  <div class="gic-video-frame">
+                    <iframe
+                      src="https://www.loom.com/embed/92ada2efc5464ac3a2ac070a9b9ca655"
+                      title="How to install a Graduation Intelligence Center update"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                  <a class="gic-video-link" href="https://www.loom.com/share/92ada2efc5464ac3a2ac070a9b9ca655" target="_blank" rel="noopener noreferrer">Open the update walkthrough in Loom</a>
+                </div>
+                <form class="access-form gic-download-form" data-gic-download-form>
+                  <label>
+                    School Access Code
+                    <input type="password" name="gic_code" autocomplete="current-password" placeholder="Enter school code" required />
+                  </label>
+                  <p class="access-status" data-gic-download-status aria-live="polite"></p>
+                  <div class="gic-download-actions">
+                    <button class="button button-primary" type="button" data-gic-download="full-install">
+                      Download Full Install
+                    </button>
+                    <button class="button button-navy" type="button" data-gic-download="update">
+                      Download Existing-School Update
+                    </button>
+                  </div>
+                  <h5>Guides &amp; Reference</h5>
+                  <p>
+                    Download the illustrated user guide for complete system
+                    instructions or the upload cheat sheet for a quick reference.
+                  </p>
+                  <div class="gic-download-actions">
+                    <button class="button button-secondary" type="button" data-gic-download="user-guide">
+                      Download Illustrated User Guide
+                    </button>
+                    <button class="button button-secondary" type="button" data-gic-download="upload-cheat-sheet">
+                      Download Upload Cheat Sheet
+                    </button>
+                  </div>
+                </form>
+                <p class="access-note">Protected downloads: Version 2.0 RC8.32 Full Install and Version 2.0 RC8.32 Existing-School Update.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="tool-library tool-suite" id="school-tools-suite" aria-labelledby="school-tools-suite-title" hidden>
+            <div class="tool-library-heading">
+              <p class="eyebrow">Protected Pilot Downloads</p>
+              <h3 id="school-tools-suite-title">School Leadership Tools Suite</h3>
+              <a class="portal-back" href="#portal-menu">&larr; All portal sections</a>
+              <p>
+                This protected area gives approved schools access to local,
+                school-operated tools for assessment analysis, progress
+                tracking, and grade extraction systems.
+              </p>
+            </div>
+            <div class="tool-suite-layout">
+              <article class="tool-suite-access-card">
+                <h4>Access Downloads</h4>
+                <p>
+                  Enter the school access code provided by Better Together
+                  Leadership. Downloads are intended for approved pilot or
+                  partner schools.
+                </p>
+                <form class="access-form" data-tool-suite-access-form>
+                  <label>
+                    School Access Code
+                    <input type="password" name="tool_suite_code" autocomplete="current-password" placeholder="Enter school code" required />
+                  </label>
+                  <button class="button button-navy" type="submit">Open Downloads</button>
+                  <p class="access-status" data-tool-suite-status aria-live="polite"></p>
+                </form>
+                <p class="access-note">
+                  Additional school-specific codes can be added in the
+                  protected download route as new partner schools join the
+                  pilot.
+                </p>
+              </article>
+              <div class="tool-suite-library" data-tool-suite-library hidden>
+                <div class="tool-suite-grid">
+                  <article class="tool-suite-card">
+                    <p class="resource-status">Assessment Reports</p>
+                    <h4>SOL Assessment Data Analyzer</h4>
+                    <p>
+                      A local, code-only tool for turning item-level assessment
+                      exports into clean Excel reports with mapped columns,
+                      counts, percentages, teacher and group summaries,
+                      strengths, weaknesses, and optional student-level tabs.
+                    </p>
+                    <p>Student data stays on the user device and is not sent to AI or external services.</p>
+                    <div class="tool-suite-actions">
+                      <button class="button button-primary" type="button" data-tool-suite-download="sol-assessment-data-analyzer">Download Tool</button>
+                    </div>
+                  </article>
+                  <article class="tool-suite-card">
+                    <p class="resource-status">PowerSchool Export</p>
+                    <h4>PowerSchool Grade Extractor</h4>
+                    <p>
+                      A standalone Windows application that converts a
+                      PowerSchool Student Schedule Listing PDF into a formatted
+                      Excel workbook with course, teacher, grade, period,
+                      summary, distribution, and review worksheets.
+                    </p>
+                    <p>No Python installation, cloud service, or internet connection is required.</p>
+                    <div class="tool-suite-actions">
+                      <button class="button button-primary" type="button" data-tool-suite-download="powerschool-grade-extractor">Download Tool</button>
+                    </div>
+                  </article>
+                  <article class="tool-suite-card">
+                    <p class="resource-status">Math Tracker</p>
+                    <h4>Math Progress Tracker</h4>
+                    <p>
+                      A locally hosted tracker for math rosters, historical and
+                      current SOL scores, pre-tests, benchmarks, post-tests,
+                      course grades, imports, student matching, predictions,
+                      color-coded levels, recommendations, and backups.
+                    </p>
+                    <p>Uploaded student data is processed locally and is not sent to AI.</p>
+                    <div class="tool-suite-actions">
+                      <button class="button button-primary" type="button" data-tool-suite-download="math-progress-tracker">Download Tool</button>
+                    </div>
+                  </article>
+                  <article class="tool-suite-card">
+                    <p class="resource-status">Science Tracker</p>
+                    <h4>Science Progress Tracker</h4>
+                    <p>
+                      A shared, secure tracker for Science rosters, historical
+                      SOL scores, pretests, benchmarks, grades, and student
+                      progress across multiple Science courses.
+                    </p>
+                    <p>Supports Excel and CSV imports, yearlong classes, configurable assessments, and color-coded results.</p>
+                    <div class="tool-suite-actions">
+                      <button class="button button-primary" type="button" data-tool-suite-download="science-progress-tracker">Download Tool</button>
+                    </div>
+                  </article>
+                  <article class="tool-suite-card">
+                    <p class="resource-status">English Tracker</p>
+                    <h4>English Progress Tracker</h4>
+                    <p>
+                      A shared, secure tracker for English 9-12 and
+                      dual-enrollment courses with Reading and Writing SOL
+                      history, pretests, benchmarks, post-tests, grades, and
+                      Grade 11 EOC Reading readiness.
+                    </p>
+                    <p>Includes Excel and CSV imports with color-coded progress views.</p>
+                    <div class="tool-suite-actions">
+                      <button class="button button-primary" type="button" data-tool-suite-download="english-progress-tracker">Download Tool</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="portal-support">
+            <h2>Need assistance?</h2>
+            <p>For an access code or installation help, <a href="contact.html">contact Derek</a> with your school and program name. Please leave out student records and passwords.</p>
+          </div>
         </div>
       </section>
     </main>

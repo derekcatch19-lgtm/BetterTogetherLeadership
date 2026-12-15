@@ -317,6 +317,7 @@ async function unlockWorkshop(code, status) {
     await requestWorkshop(code);
     workshopCode = code;
     if (access) {
+      library.hidden = false;
       access.querySelector('[role=status]').textContent = "All 14 ZIP downloads are unlocked for this page.";
       access.querySelector("input").value = "";
     }
@@ -358,6 +359,12 @@ for (const [id, title, description, instruction, example] of library ? catalog :
   field.value = instruction + "\nUse only the information provided. Ask for missing context before making assumptions.\n\nMy context: [Add grade, goal and anonymized materials here.]";
   const [copy, download] = card.querySelectorAll("button");
   const status = card.querySelector("span");
+  if (access) {
+    copy.remove();
+    card.querySelector("details").remove();
+  } else {
+    download.remove();
+  }
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(field.value);
@@ -368,6 +375,7 @@ for (const [id, title, description, instruction, example] of library ? catalog :
       status.textContent = "Copy the selected prompt manually.";
     }
   };
+  if (!access) continue;
   download.onclick = async () => {
     if (!workshopCode) {
       access.querySelector('[role=status]').textContent = "Enter your workshop code, then select your download.";
@@ -564,14 +572,35 @@ if (contactForm && location.search === "?speaking") {
 }
 
 function revealBookmark() {
+  const menu = document.getElementById("portal-menu");
+  if (menu) {
+    const hash = location.hash.slice(1);
+    const selected = ["ai-gallery-walk", "workshop-resource-library"].includes(hash)
+      ? "workshop-materials" : hash;
+    for (const link of menu.querySelectorAll("a")) {
+      const panel = document.getElementById(link.getAttribute("aria-controls"));
+      panel.hidden = panel.id !== selected;
+      link.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden) {
+        panel.tabIndex = -1;
+        panel.focus({ preventScroll: true });
+        panel.scrollIntoView();
+      }
+    }
+    if (selected === "school-downloads" || selected === "portal-menu") {
+      menu.focus({ preventScroll: true });
+      menu.scrollIntoView();
+    }
+    return;
+  }
   const target = document.getElementById(location.hash.slice(1));
   if (!target) return;
   if (target.matches(".tool-library") && target.hidden) {
     [...toolToggles].find(button => button.dataset.toolToggle === target.id)?.click();
   }
-  if (workshopSection?.contains(target)) {
+  if (target === workshopSection) {
     openWorkshopSection(false);
-    (target === workshopSection ? target : workshopAccessForm).scrollIntoView();
+    target.scrollIntoView();
   }
 }
 window.addEventListener("hashchange", revealBookmark);

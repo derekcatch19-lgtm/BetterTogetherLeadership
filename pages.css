@@ -82,3 +82,15 @@ html { scroll-padding-top: 88px; }
 @media(max-width:374px) { .home-hero h1 { font-size: 2.2rem; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
+.nav-links .portal-cta { padding:10px 14px; background:#94d1fa; color:#082643; border-radius:8px; }
+.nav-links .portal-cta:is(:hover,[aria-current]) { background:#70bfef; color:#061d39; }
+.portal-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.portal-menu a { background:white; border:1px solid #c8dae9; padding:24px; border-radius:8px; text-decoration:none; color:#42566b; }
+.portal-menu a:is(:hover,[aria-expanded=true]) { border-color:#3288bb; background:#e7f5ff; }
+.portal-menu strong { display:block; font-size:1.18rem; color:#0b2447; margin-bottom:6px; }
+.portal-menu strong::after { content:" ↓"; color:#196897; }
+.portal-back { display:inline-block; margin-bottom:16px; font-weight:700; color:#155888; }
+.portal-support { margin-top:36px; padding-top:24px; border-top:1px solid #c8dae9; }
+.portal-support h2 { font-size:1.35rem; }
+[data-page=portal] .tool-library:focus { outline:none; }
+@media(max-width:700px) { .portal-menu { grid-template-columns:1fr; gap:10px; } .portal-menu a { padding:16px; } }

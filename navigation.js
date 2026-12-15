@@ -3,12 +3,15 @@ const routes = {
   about: "about", book: "book", testimonials: "book", media: "media",
   services: "speaking", workshops: "speaking", "people-over-paperwork": "speaking",
   resources: "resources", "ai-tools": "resources", "leadership-tools": "resources",
-  "gic-updates": "solutions", "school-tools-suite": "solutions", contact: "contact",
-  "ai-gallery-walk": "speaking", "workshop-resource-library": "speaking"
+  "gic-updates": "portal", "school-tools-suite": "portal", contact: "contact",
+  "ai-gallery-walk": "portal", "workshop-resource-library": "portal",
+  "school-downloads": "portal", "ai-downloads": "portal", "workshop-materials": "portal"
 };
 function routeBookmark() {
   const anchor = location.hash.slice(1);
-  if (document.body.dataset.page === "index" && Object.hasOwn(routes, anchor)) {
+  if (routes[anchor] === "portal" && document.body.dataset.page !== "portal") {
+    location.replace("portal.html#" + anchor);
+  } else if (document.body.dataset.page === "index" && Object.hasOwn(routes, anchor)) {
     location.replace(routes[anchor] + ".html#" + anchor);
   }
 }
@@ -16,9 +19,9 @@ routeBookmark();
 window.addEventListener("hashchange", routeBookmark);
 
 const destinations = [
-  ["index", "Home"], ["about", "About Derek"], ["speaking", "Speaking & Workshops"],
-  ["book", "The Book"], ["resources", "Resources"], ["solutions", "School Solutions"],
-  ["media", "Media"], ["portal", "Participant Portal"], ["contact", "Contact"]
+  ["index", "Home"], ["about", "About"], ["speaking", "Speaking & Workshops"],
+  ["book", "Book"], ["resources", "Resources"], ["solutions", "School Solutions"],
+  ["media", "Media"], ["portal", "Partner Portal"], ["contact", "Contact"]
 ];
 document.querySelector(".site-header").innerHTML = `
       <nav class="nav-shell" aria-label="Main navigation">
@@ -42,5 +45,6 @@ for (const [page, label] of destinations) {
   link.textContent = label;
   if (document.body.dataset.page === page) link.setAttribute("aria-current", "page");
   if (page === "contact") link.className = "nav-cta";
+  if (page === "portal") link.className = "portal-cta";
   document.getElementById("menu").append(link);
 }
