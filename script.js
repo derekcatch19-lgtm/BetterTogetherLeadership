@@ -316,8 +316,10 @@ async function unlockWorkshop(code, status) {
   try {
     await requestWorkshop(code);
     workshopCode = code;
-    access.querySelector('[role=status]').textContent = "All 14 ZIP downloads are unlocked for this page.";
-    access.querySelector("input").value = "";
+    if (access) {
+      access.querySelector('[role=status]').textContent = "All 14 ZIP downloads are unlocked for this page.";
+      access.querySelector("input").value = "";
+    }
     return true;
   } catch (error) {
     status.textContent = error.message;
@@ -325,14 +327,14 @@ async function unlockWorkshop(code, status) {
   }
 }
 
-access.onsubmit = async event => {
+if (access) access.onsubmit = async event => {
   event.preventDefault();
   await unlockWorkshop(access.elements.code.value, access.querySelector('[role=status]'));
 };
 
 const library = document.querySelector("#ai-catalog");
 let group;
-for (const [id, title, description, instruction, example] of catalog) {
+for (const [id, title, description, instruction, example] of library ? catalog : []) {
   const category = {0:"Instructional Planning & Design",7:"Assessment & Data Analysis",11:"Leadership & Coaching"}[id];
   if (category) {
     const heading = document.createElement("h4");
@@ -549,6 +551,23 @@ stationTabs.forEach((tab) => {
 });
 
 const contactForm = document.querySelector("[data-contact-form]");
+if (contactForm && location.search === "?speaking") {
+  contactForm.elements.support_type.value = "Speaking engagement";
+}
+
+function revealBookmark() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  if (target.matches(".tool-library") && target.hidden) {
+    [...toolToggles].find(button => button.dataset.toolToggle === target.id)?.click();
+  }
+  if (workshopSection?.contains(target)) {
+    openWorkshopSection(false);
+    (target === workshopSection ? target : workshopAccessForm).scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", revealBookmark);
+revealBookmark();
 const formStatus = document.querySelector("[data-form-status]");
 
 if (contactForm && formStatus) {

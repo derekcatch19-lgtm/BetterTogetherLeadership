@@ -16,7 +16,7 @@ Then visit `http://localhost:8080` from this folder.
 
 ## Edit Text
 
-Most website copy is in `index.html`. Search for the section name you want to update, such as `About`, `Services`, `Workshops`, `Resources`, `Testimonials`, or `Contact`.
+Edit the homepage in `index.html`. The other pages are `about.html`, `speaking.html` (presentations, workshops and Gallery Walk), `book.html` (including reviews), `resources.html`, `solutions.html` (school downloads), `media.html`, `portal.html` and `contact.html`. Shared menu labels and legacy bookmark redirects live in `navigation.js`. Page-specific styles are in `pages.css`. The AI catalog is in `script.js`.
 
 ## Edit Workshop Access Codes
 
