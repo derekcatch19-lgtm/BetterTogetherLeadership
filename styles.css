@@ -1575,6 +1575,14 @@ a {
     width: 100%;
   }
 }
+#ai-catalog h4 { margin: 32px 0 16px; }
+#ai-catalog article { min-width: 0; }
+#ai-catalog h5 { font-size: 1.15rem; margin: 0 0 10px; }
+#ai-catalog summary { cursor: pointer; font-weight: 700; color: #174b80; }
+#ai-catalog textarea { width: 100%; margin: 10px 0; font: inherit; }
+#ai-catalog button { margin: 12px 6px 0 0; white-space: normal; }
+#ai-catalog [role=status] { display: block; margin-top: 8px; }
+#ai-tools li { margin-bottom: 10px; }
 .passport-check {
   margin: 24px 0;
   padding: 20px;

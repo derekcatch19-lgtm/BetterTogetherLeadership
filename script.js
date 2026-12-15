@@ -282,14 +282,119 @@ if (window.location.hash === "#people-over-paperwork") {
   openWorkshopSection();
 }
 
-// Workshop resource access. Add new school-specific codes to this list as needed.
-const workshopAccessCodes = ["sreb26", "culpeper26", "tyeriver26"];
+// Package IDs match the encrypted participant bundle; keep them stable.
+const catalog = [[0,"Virginia Designed Learning","Plan backward from a Virginia standard.","Identify the required knowledge and skills, write measurable success criteria, then design a performance task and a short teaching sequence. Flag any missing standard text.","Grade 5 fractions, two 45-minute lessons"],
+  [1,"Lesson Designer Pro","Build a timed lesson with checks for understanding.","Create a timed lesson with a hook, modeling, guided and independent practice, supports, extension and an exit ticket. Explain when to reteach.","90-minute Algebra I class on systems of equations"],
+  [2,"Lesson Aligner","Connect objectives, tasks and evidence of learning.","Map each objective to a task and assessment. Identify gaps and rewrite the weakest task to match the target.","Target: justify a claim. Task: define evidence."],
+  [3,"Lesson Analyst","Review pacing and student engagement.","Trace who does the thinking in each lesson phase. Identify pacing issues and propose two changes that increase student talk.","30 minutes of lecture followed by a worksheet"],
+  [4,"Assistant – Lesson Plan Assessment & Cognitive Rigor","Check the thinking a lesson demands.","Evaluate the lesson against the supplied standard. Justify Webb DOK levels from actual tasks and suggest scaffolds that preserve cognitive demand.","Compare two sources versus listing facts"],
+  [5,"Virginia Lesson Alignment & DOK Checker","Compare each task with the Virginia SOL.","Use the supplied SOL wording to compare intended and actual thinking. Give a task-by-task alignment table, DOK rationale and revision.","A graphing task with a target of interpreting intersections"],
+  [6,"SOL Teaching Companion","Unpack a standard for collaborative planning.","Separate what learners must know and do. Give student-friendly targets, vocabulary, misconceptions and a formative check for each target.","Solve systems graphically and verify solutions"],
+  [7,"Assessment Analyzer & Cognitive Rigor","Audit test questions and scoring.","Review each item against the supplied standard for coverage, cognitive demand, ambiguity and scoring. Revise weak items and explain the changes.","A quiz on interpreting linear models"],
+  [8,"Assessment Data Bot","Turn assessment results into reteaching priorities.","Check missing values and denominators. Report counts and percentages by skill, compare only matched samples, flag uncertainty and recommend reteaching.","Fractions: 12 of 20 correct before and 17 of 20 after"],
+  [9,"PLC Discussion Prompter (VA SOL Edition)","Plan an evidence-based team conversation.","Build a 45-minute PLC agenda from these aggregate SOL results. Separate observations from hypotheses and close with an owner, action and progress check.","72% computation vs. 48% application"],
+  [10,"SOL Analyzer","Identify learning gaps across standards.","Rank skills by need using the provided evidence. Suggest flexible groups, targeted practice and a reassessment question for each gap.","Graphing 18/24, interpreting slope 10/24"],
+  [11,"Walkthrough Feedback Coach","Turn brief notes into constructive feedback.","Use only observed evidence to write a warm celebration, a reflective question and one manageable next step. Avoid ratings.","18 of 21 students discussed strategies; two explained why"],
+  [12,"Formal Teacher Observer","Draft evidence-based observation comments.","Organize anonymized evidence against the supplied rubric. Flag unsupported claims and missing evidence. Draft conference questions for human review, without assigning ratings.","A sample lab observation and a school-approved rubric"],
+  [13,"School Plan Assistant","Turn improvement goals into weekly actions.","Build a 30-day school improvement plan with a baseline, measurable target, weekly actions, owners and evidence checks. Clearly label assumptions.","Increase mathematical discourse across ninth grade"]];
+const access = document.querySelector("#ai-access");
+let workshopCode = "";
+
+async function requestWorkshop(code, file) {
+  const response = await fetch("/api/workshop", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({code, file})
+  });
+  if (response.status === 403) throw new Error("Check your workshop code and try again.");
+  if (!response.ok || !response.headers.get("content-type")?.includes(file === undefined ? "application/json" : "application/zip")) {
+    throw new Error("Workshop access is temporarily unavailable. Please try again.");
+  }
+  return response;
+}
+
+async function unlockWorkshop(code, status) {
+  try {
+    await requestWorkshop(code);
+    workshopCode = code;
+    access.querySelector('[role=status]').textContent = "All 14 ZIP downloads are unlocked for this page.";
+    access.querySelector("input").value = "";
+    return true;
+  } catch (error) {
+    status.textContent = error.message;
+    return false;
+  }
+}
+
+access.onsubmit = async event => {
+  event.preventDefault();
+  await unlockWorkshop(access.elements.code.value, access.querySelector('[role=status]'));
+};
+
+const library = document.querySelector("#ai-catalog");
+let group;
+for (const [id, title, description, instruction, example] of catalog) {
+  const category = {0:"Instructional Planning & Design",7:"Assessment & Data Analysis",11:"Leadership & Coaching"}[id];
+  if (category) {
+    const heading = document.createElement("h4");
+    heading.textContent = category;
+    group = document.createElement("div");
+    group.className = "tool-grid";
+    library.append(heading, group);
+  }
+  const card = document.createElement("article");
+  card.innerHTML = `<h5></h5><p></p><details><summary>View prompt and example</summary>
+    <textarea readonly rows="6"></textarea><p></p></details>
+    <button type="button" class="button button-navy">Copy AI Prompt</button>
+    <button type="button" class="button button-primary">Download AI Tool (.ZIP)</button>
+    <span role="status"></span>`;
+  group.append(card);
+  card.querySelector("h5").textContent = title;
+  card.querySelector("p").textContent = description;
+  card.querySelector("details p").textContent = "Example context: " + example;
+  const field = card.querySelector("textarea");
+  field.setAttribute("aria-label",title+" prompt");
+  field.value = instruction + "\nUse only the information provided. Ask for missing context before making assumptions.\n\nMy context: [Add grade, goal and anonymized materials here.]";
+  const [copy, download] = card.querySelectorAll("button");
+  const status = card.querySelector("span");
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = "Prompt copied.";
+    } catch {
+      card.querySelector("details").open = true;
+      field.select();
+      status.textContent = "Copy the selected prompt manually.";
+    }
+  };
+  download.onclick = async () => {
+    if (!workshopCode) {
+      access.querySelector('[role=status]').textContent = "Enter your workshop code, then select your download.";
+      access.elements.code.focus();
+      return;
+    }
+    download.disabled = true;
+    status.textContent = "Preparing download...";
+    try {
+      const response = await requestWorkshop(workshopCode,id);
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(await response.blob());
+      link.download = title + ".zip";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      status.textContent = "Download started.";
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      download.disabled = false;
+    }
+  };
+}
 const workshopAccessForm = document.querySelector("[data-workshop-access-form]");
 const workshopAccessStatus = document.querySelector("[data-workshop-access-status]");
 const workshopResourceLibrary = document.querySelector("[data-workshop-resource-library]");
 
 if (workshopAccessForm && workshopAccessStatus && workshopResourceLibrary) {
-  workshopAccessForm.addEventListener("submit", (event) => {
+  workshopAccessForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = new FormData(workshopAccessForm);
@@ -297,7 +402,7 @@ if (workshopAccessForm && workshopAccessStatus && workshopResourceLibrary) {
       .trim()
       .toLowerCase();
 
-    if (workshopAccessCodes.includes(submittedCode)) {
+    if (await unlockWorkshop(submittedCode, workshopAccessStatus)) {
       workshopResourceLibrary.hidden = false;
       workshopAccessStatus.textContent = "Resources unlocked.";
       workshopAccessStatus.className = "access-status is-success";
@@ -305,7 +410,6 @@ if (workshopAccessForm && workshopAccessStatus && workshopResourceLibrary) {
       return;
     }
 
-    workshopAccessStatus.textContent = "That code did not work. Please check the workshop code and try again.";
     workshopAccessStatus.className = "access-status is-error";
   });
 }

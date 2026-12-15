@@ -20,9 +20,7 @@ Most website copy is in `index.html`. Search for the section name you want to up
 
 ## Edit Workshop Access Codes
 
-The People Over Paperwork workshop resource area uses a simple access code in `script.js`.
-Search for `workshopAccessCodes` and add or remove codes in that list.
-The current shared codes are `SREB26`, `Culpeper26`, and `TyeRiver26`.
+The workshop and AI tool ZIPs use POST /api/workshop. Each code wraps the same package key in api/_participants.json. Keep codes out of client files. Use a local server supporting Vercel functions to test downloads.
 
 ## Edit Graduation Intelligence Center Update Codes
 
