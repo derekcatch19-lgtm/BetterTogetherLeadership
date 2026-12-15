@@ -94,3 +94,12 @@ html { scroll-padding-top: 88px; }
 .portal-support h2 { font-size:1.35rem; }
 [data-page=portal] .tool-library:focus { outline:none; }
 @media(max-width:700px) { .portal-menu { grid-template-columns:1fr; gap:10px; } .portal-menu a { padding:16px; } }
+.signatures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:22px; }
+.signature { display:flex; flex-direction:column; align-items:flex-start; padding:24px; background:white; border:1px solid #ccdceb; border-top:4px solid #599bd2; border-radius:8px; }
+.signature h2 { font-size:1.55rem; margin:0 0 8px; }
+.signature p { margin:10px 0; }
+.signature .service-actions { margin-top:auto; padding:18px 0; display:grid; gap:8px; }
+.signature .service-link { margin:0 0 16px; }
+.signature .button { white-space:normal; text-align:center; }
+.media-jump { display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:36px; color:#165988; font-weight:700; }
+#media h2 { margin:36px 0 18px; font-size:1.75rem; }

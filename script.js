@@ -255,7 +255,7 @@ function openWorkshopSection(shouldScroll = true) {
 
   if (workshopToggle) {
     workshopToggle.setAttribute("aria-expanded", "true");
-    workshopToggle.textContent = "Hide Workshop";
+    workshopToggle.textContent = "Hide Sample Agenda";
   }
 
   if (shouldScroll) {
@@ -274,7 +274,7 @@ if (workshopToggle && workshopSection) {
 
     workshopSection.hidden = true;
     workshopToggle.setAttribute("aria-expanded", "false");
-    workshopToggle.textContent = "Learn More";
+    workshopToggle.textContent = "View Sample Agenda";
   });
 }
 
@@ -567,8 +567,13 @@ if (contactForm) {
     contactForm.elements.message.placeholder = "What would you like to see during your demonstration?";
   }
 }
-if (contactForm && location.search === "?speaking") {
+if (contactForm && new URLSearchParams(location.search).has("speaking")) {
   contactForm.elements.support_type.value = "Speaking engagement";
+  const session = new URLSearchParams(location.search).get("session");
+  const titles = ["Better Together", "People Over Paperwork", "Paws and Pride"];
+  if (/^[0-2]$/.test(session) && !contactForm.elements.message.value) {
+    contactForm.elements.message.value = "I'd like to discuss booking " + titles[session] + " for our team. ";
+  }
 }
 
 function revealBookmark() {
