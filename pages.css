@@ -105,6 +105,7 @@ html { scroll-padding-top: 88px; }
 #media h2 { margin:36px 0 18px; font-size:1.75rem; }
 .speaker-reel { display:grid; grid-template-columns:minmax(0, 1.65fr) 1fr; align-items:center; gap:36px; margin-bottom:52px; }
 .section-inner > .speaker-reel { width:100%; }
+.speaker-reel .button { white-space:normal; text-align:center; }
 .speaker-reel video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#071e39; border-radius:8px; }
 .speaker-reel .eyebrow { color:#235885; }
 .speaker-reel #reel-title { font-size:2rem; line-height:1.15; margin:0; }
