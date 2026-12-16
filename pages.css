@@ -22,6 +22,15 @@
 .sheet tbody th, .sheet tr:nth-child(even) { background:#f1f6fb; color:#17365a; }
 .sheet .low { background:#ffead0; color:#803b09; }
 .sheet .high { background:#d7f5e6; color:#11583a; }
+#gic .report { width:min(1540px,95vw); }
+#gic .sheet :is(th,td) { padding:10px 8px; }
+#gic .sheet thead th { background:#e8f2f9; color:#17365a; }
+#gic .sheet .high { background:#d9ead3; }
+#gic .sheet .low { background:#f4cccc; color:#822525; }
+#gic .sheet .missing { background:#edf2f5; color:#526173; }
+#gic .sheet .substitute { background:#fff2cc; }
+#gic .sheet .review { background:#e7e7e7; }
+#gic .sheet td:nth-child(14) { white-space:normal; min-width:125px; }
 .contact-form, .contact-form label, .contact-form select { min-width:0; max-width:100%; }
 @media(min-width:921px) { .philosophy-grid { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:800px) {
