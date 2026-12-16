@@ -103,3 +103,9 @@ html { scroll-padding-top: 88px; }
 .signature .button { white-space:normal; text-align:center; }
 .media-jump { display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:36px; color:#165988; font-weight:700; }
 #media h2 { margin:36px 0 18px; font-size:1.75rem; }
+.speaker-reel { display:grid; grid-template-columns:minmax(0, 1.65fr) 1fr; align-items:center; gap:36px; margin-bottom:52px; }
+.section-inner > .speaker-reel { width:100%; }
+.speaker-reel video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#071e39; border-radius:8px; }
+.speaker-reel .eyebrow { color:#235885; }
+.speaker-reel #reel-title { font-size:2rem; line-height:1.15; margin:0; }
+@media(max-width:850px) { .speaker-reel { grid-template-columns:1fr; gap:20px; margin-bottom:36px; } }
