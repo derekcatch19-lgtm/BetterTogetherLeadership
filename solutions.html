@@ -30,14 +30,29 @@
               <h3>Graduation Intelligence Center</h3>
               <p>See which graduation requirements still need attention before a student’s next advising meeting.</p>
               <ul><li>Review transcript credits, verified credits and credentials together.</li><li>Prepare a student checklist and identify retesting needs.</li></ul>
-              <details>
-                <summary>View sample: Senior advising checklist</summary>
-                <table>
-                  <caption>Illustrative example with fictional data</caption>
-                  <thead><tr><th scope="col">Requirement</th><th scope="col">Status</th><th scope="col">Next step</th></tr></thead>
-                  <tbody><tr><td>Course credits</td><td>22 of 22</td><td>Confirm transcript</td></tr><tr><td>Verified credits</td><td>4 of 5</td><td>Review retest options</td></tr><tr><td>Credential</td><td>On file</td><td>Check record</td></tr></tbody>
-                </table>
-              </details>
+              <button type="button" class="report-open" aria-haspopup="dialog">View sample: Senior class grid &nearr;</button>
+              <dialog class="report" aria-labelledby="sample-0">
+                <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
+                <h4 id="sample-0">Senior class grid</h4>
+                <p>Grade 12  &middot;  Spring transcript review</p>
+                <div class="metrics"><strong>8 seniors</strong><strong>5 verified targets met</strong><strong>3 retest reviews</strong></div>
+                <div class="sheet" tabindex="0" role="region" aria-label="Senior class grid results">
+                  <table aria-label="Senior class grid">
+                    <thead><tr><th scope="col">Student</th><th scope="col">Diploma</th><th scope="col">Credits</th><th scope="col">Verified</th><th scope="col">Credential</th><th scope="col">Retest review</th><th scope="col">Advising follow-up</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Avery Bell</th><td>Advanced</td><td>26/26</td><td class="high">5/5</td><td class="high">Earned</td><td>None</td><td>Confirm final grades</td></tr>
+                      <tr><th scope="row">Jordan Cole</th><td>Standard</td><td>21/22</td><td>4/5</td><td class="high">Earned</td><td>Reading</td><td>Schedule conference</td></tr>
+                      <tr><th scope="row">Sam Davis</th><td>Standard</td><td>22/22</td><td class="high">5/5</td><td class="high">Earned</td><td>None</td><td>Review checklist</td></tr>
+                      <tr><th scope="row">Morgan Fox</th><td>Advanced</td><td>25/26</td><td>4/5</td><td class="low">Pending</td><td>Math</td><td>Check spring enrollment</td></tr>
+                      <tr><th scope="row">Cameron Hall</th><td>Standard</td><td>22/22</td><td class="high">5/5</td><td class="high">Earned</td><td>None</td><td>Review checklist</td></tr>
+                      <tr><th scope="row">Riley Lane</th><td>Advanced</td><td>27/26</td><td class="high">5/5</td><td class="high">Earned</td><td>None</td><td>Confirm transcript</td></tr>
+                      <tr><th scope="row">Casey Park</th><td>Standard</td><td>20/22</td><td>3/5</td><td class="low">Pending</td><td>Science + math</td><td>Plan retesting</td></tr>
+                      <tr><th scope="row">Blair Reed</th><td>Advanced</td><td>26/26</td><td class="high">5/5</td><td class="high">Earned</td><td>None</td><td>Check final grades</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Illustrative layout, not a live upload.</p>
+              </dialog>
               <a class="button button-navy" href="contact.html?demo=gic" aria-label="Request a demonstration of Graduation Intelligence Center">Request a Demonstration</a>
             </article>
             <article class="product" id="math">
@@ -45,14 +60,29 @@
               <h3>Math Progress Tracker</h3>
               <p>Compare course grades with assessment growth to plan support and next-course recommendations.</p>
               <ul><li>Match imported rosters with historical SOL scores.</li><li>Follow pretests, benchmarks and grades by course or block.</li></ul>
-              <details>
-                <summary>View sample: Algebra I progress</summary>
-                <table>
-                  <caption>Illustrative example with fictional data</caption>
-                  <thead><tr><th scope="col">Student</th><th scope="col">Pretest</th><th scope="col">Benchmark</th></tr></thead>
-                  <tbody><tr><td>Learner A</td><td>48%</td><td>72%</td></tr><tr><td>Learner B</td><td>60%</td><td>64%</td></tr><tr><td>Learner C</td><td>75%</td><td>88%</td></tr></tbody>
-                </table>
-              </details>
+              <button type="button" class="report-open" aria-haspopup="dialog">View sample: Algebra I · Block 1 &nearr;</button>
+              <dialog class="report" aria-labelledby="sample-1">
+                <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
+                <h4 id="sample-1">Algebra I · Block 1</h4>
+                <p>M. Ellis  &middot;  Semester 1  &middot;  Benchmark 3</p>
+                <div class="metrics"><strong>8 matched students</strong><strong>51% pre-test average</strong><strong>78% benchmark 3 average</strong></div>
+                <div class="sheet" tabindex="0" role="region" aria-label="Algebra I · Block 1 results">
+                  <table aria-label="Algebra I · Block 1">
+                    <thead><tr><th scope="col">Student</th><th scope="col">Gr 8 Math SOL</th><th scope="col">Pre-test</th><th scope="col">BM 1</th><th scope="col">BM 2</th><th scope="col">BM 3</th><th scope="col">Q1</th><th scope="col">Q2</th><th scope="col">Current grade</th><th scope="col">Projected SOL</th><th scope="col">Next course</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Avery Bell</th><td>412</td><td class="low">46%</td><td class="low">61%</td><td>74%</td><td>81%</td><td>78%</td><td class="high">86%</td><td>82%</td><td>435</td><td>Geometry</td></tr>
+                      <tr><th scope="row">Jordan Cole</th><td>382</td><td class="low">38%</td><td class="low">44%</td><td class="low">53%</td><td class="low">57%</td><td class="low">64%</td><td class="low">68%</td><td class="low">66%</td><td>382</td><td class="low">Review</td></tr>
+                      <tr><th scope="row">Sam Davis</th><td>480</td><td>72%</td><td>84%</td><td class="high">91%</td><td class="high">94%</td><td class="high">94%</td><td class="high">96%</td><td class="high">95%</td><td>512</td><td>Geometry</td></tr>
+                      <tr><th scope="row">Morgan Fox</th><td>396</td><td class="low">42%</td><td class="low">56%</td><td class="low">67%</td><td>73%</td><td>71%</td><td>79%</td><td>75%</td><td>413</td><td>Geometry</td></tr>
+                      <tr><th scope="row">Cameron Hall</th><td>428</td><td class="low">56%</td><td class="low">67%</td><td>78%</td><td>84%</td><td>83%</td><td class="high">87%</td><td class="high">85%</td><td>451</td><td>Geometry</td></tr>
+                      <tr><th scope="row">Riley Lane</th><td>462</td><td class="low">66%</td><td>78%</td><td>82%</td><td class="high">91%</td><td class="high">88%</td><td class="high">94%</td><td class="high">91%</td><td>490</td><td>Geometry</td></tr>
+                      <tr><th scope="row">Casey Park</th><td>371</td><td class="low">32%</td><td class="low">42%</td><td class="low">46%</td><td class="low">54%</td><td class="low">60%</td><td class="low">66%</td><td class="low">63%</td><td>369</td><td class="low">Review</td></tr>
+                      <tr><th scope="row">Blair Reed</th><td>435</td><td class="low">52%</td><td>70%</td><td>81%</td><td class="high">86%</td><td>84%</td><td class="high">90%</td><td class="high">87%</td><td>461</td><td>Geometry</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Illustrative layout, not a live upload. BM = benchmark. Projections are illustrative only.</p>
+              </dialog>
               <a class="button button-navy" href="contact.html?demo=math" aria-label="Request a demonstration of Math Progress Tracker">Request a Demonstration</a>
             </article>
             <article class="product" id="science">
@@ -60,14 +90,29 @@
               <h3>Science Progress Tracker</h3>
               <p>Track progress across science courses, including yearlong classes with different assessment schedules.</p>
               <ul><li>Import rosters and results from Excel or CSV.</li><li>Compare course assessments with historical SOL performance.</li></ul>
-              <details>
-                <summary>View sample: Biology assessment results</summary>
-                <table>
-                  <caption>Illustrative example with fictional data</caption>
-                  <thead><tr><th scope="col">Class</th><th scope="col">Pretest</th><th scope="col">Benchmark</th></tr></thead>
-                  <tbody><tr><td>Block 1</td><td>55%</td><td>74%</td></tr><tr><td>Block 2</td><td>61%</td><td>79%</td></tr><tr><td>Yearlong</td><td>58%</td><td>71%</td></tr></tbody>
-                </table>
-              </details>
+              <button type="button" class="report-open" aria-haspopup="dialog">View sample: Biology · Block 2 &nearr;</button>
+              <dialog class="report" aria-labelledby="sample-2">
+                <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
+                <h4 id="sample-2">Biology · Block 2</h4>
+                <p>K. James  &middot;  Semester 1  &middot;  Benchmark 3</p>
+                <div class="metrics"><strong>8 matched students</strong><strong>48% pre-test average</strong><strong>80% benchmark 3 average</strong></div>
+                <div class="sheet" tabindex="0" role="region" aria-label="Biology · Block 2 results">
+                  <table aria-label="Biology · Block 2">
+                    <thead><tr><th scope="col">Student</th><th scope="col">Gr 8 Science SOL</th><th scope="col">Pre-test</th><th scope="col">BM 1</th><th scope="col">BM 2</th><th scope="col">BM 3</th><th scope="col">Q1</th><th scope="col">Q2</th><th scope="col">Current grade</th><th scope="col">Projected SOL</th><th scope="col">Next course</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Avery Bell</th><td>401</td><td class="low">38%</td><td class="low">58%</td><td>71%</td><td>78%</td><td>75%</td><td>83%</td><td>79%</td><td>424</td><td>Chemistry</td></tr>
+                      <tr><th scope="row">Jordan Cole</th><td>429</td><td class="low">48%</td><td class="low">61%</td><td>73%</td><td>80%</td><td>76%</td><td>84%</td><td>80%</td><td>432</td><td>Chemistry</td></tr>
+                      <tr><th scope="row">Sam Davis</th><td>465</td><td class="low">64%</td><td>78%</td><td class="high">88%</td><td class="high">96%</td><td class="high">90%</td><td class="high">98%</td><td class="high">94%</td><td>524</td><td>Chemistry</td></tr>
+                      <tr><th scope="row">Morgan Fox</th><td>374</td><td class="low">28%</td><td class="low">44%</td><td class="low">51%</td><td class="low">59%</td><td class="low">62%</td><td class="low">68%</td><td class="low">65%</td><td>378</td><td class="low">Review</td></tr>
+                      <tr><th scope="row">Cameron Hall</th><td>420</td><td class="low">52%</td><td class="low">68%</td><td>78%</td><td class="high">86%</td><td>84%</td><td class="high">92%</td><td class="high">88%</td><td>462</td><td>Chemistry</td></tr>
+                      <tr><th scope="row">Riley Lane</th><td>450</td><td class="low">58%</td><td>74%</td><td class="high">87%</td><td class="high">90%</td><td class="high">86%</td><td class="high">94%</td><td class="high">90%</td><td>487</td><td>Chemistry</td></tr>
+                      <tr><th scope="row">Casey Park</th><td>390</td><td class="low">42%</td><td class="low">54%</td><td class="low">61%</td><td class="low">69%</td><td class="low">68%</td><td>76%</td><td>72%</td><td>402</td><td>Chemistry</td></tr>
+                      <tr><th scope="row">Blair Reed</th><td>419</td><td class="low">54%</td><td class="low">69%</td><td>73%</td><td>81%</td><td>80%</td><td>84%</td><td>82%</td><td>437</td><td>Chemistry</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Illustrative layout, not a live upload. BM = benchmark. Projections are illustrative only.</p>
+              </dialog>
               <a class="button button-navy" href="contact.html?demo=science" aria-label="Request a demonstration of Science Progress Tracker">Request a Demonstration</a>
             </article>
             <article class="product" id="english">
@@ -75,14 +120,29 @@
               <h3>English Progress Tracker</h3>
               <p>Bring reading and writing results together to plan Grade 11 end-of-course reading support.</p>
               <ul><li>Monitor English 9–12 and dual-enrollment courses.</li><li>Compare historical SOL results with current benchmarks and grades.</li></ul>
-              <details>
-                <summary>View sample: English 11 review</summary>
-                <table>
-                  <caption>Illustrative example with fictional data</caption>
-                  <thead><tr><th scope="col">Student</th><th scope="col">Reading check</th><th scope="col">Course grade</th></tr></thead>
-                  <tbody><tr><td>Learner A</td><td>68%</td><td>B</td></tr><tr><td>Learner B</td><td>82%</td><td>A</td></tr><tr><td>Learner C</td><td>59%</td><td>C</td></tr></tbody>
-                </table>
-              </details>
+              <button type="button" class="report-open" aria-haspopup="dialog">View sample: English 11 · Block 3 &nearr;</button>
+              <dialog class="report" aria-labelledby="sample-3">
+                <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
+                <h4 id="sample-3">English 11 · Block 3</h4>
+                <p>J. Rivera  &middot;  Semester 1  &middot;  Benchmark 3</p>
+                <div class="metrics"><strong>8 matched students</strong><strong>53% pre-test average</strong><strong>79% benchmark 3 average</strong></div>
+                <div class="sheet" tabindex="0" role="region" aria-label="English 11 · Block 3 results">
+                  <table aria-label="English 11 · Block 3">
+                    <thead><tr><th scope="col">Student</th><th scope="col">Gr 8 Reading SOL</th><th scope="col">Pre-test</th><th scope="col">BM 1</th><th scope="col">BM 2</th><th scope="col">BM 3</th><th scope="col">Q1</th><th scope="col">Q2</th><th scope="col">Current grade</th><th scope="col">Projected SOL</th><th scope="col">Next course</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Avery Bell</th><td>446</td><td class="low">62%</td><td>74%</td><td>80%</td><td class="high">88%</td><td class="high">86%</td><td class="high">92%</td><td class="high">89%</td><td>475</td><td>English 12</td></tr>
+                      <tr><th scope="row">Jordan Cole</th><td>376</td><td class="low">41%</td><td class="low">49%</td><td class="low">54%</td><td class="low">61%</td><td class="low">62%</td><td>70%</td><td class="low">66%</td><td>386</td><td class="low">Review</td></tr>
+                      <tr><th scope="row">Sam Davis</th><td>461</td><td>72%</td><td>78%</td><td class="high">88%</td><td class="high">94%</td><td class="high">90%</td><td class="high">96%</td><td class="high">93%</td><td>507</td><td>English 12</td></tr>
+                      <tr><th scope="row">Morgan Fox</th><td>404</td><td class="low">46%</td><td class="low">54%</td><td class="low">68%</td><td>72%</td><td>74%</td><td>78%</td><td>76%</td><td>412</td><td>English 12</td></tr>
+                      <tr><th scope="row">Cameron Hall</th><td>478</td><td class="low">68%</td><td>80%</td><td class="high">91%</td><td class="high">96%</td><td class="high">94%</td><td class="high">98%</td><td class="high">96%</td><td>530</td><td>English 12</td></tr>
+                      <tr><th scope="row">Riley Lane</th><td>408</td><td class="low">48%</td><td class="low">58%</td><td>72%</td><td>76%</td><td>76%</td><td>84%</td><td>80%</td><td>424</td><td>English 12</td></tr>
+                      <tr><th scope="row">Casey Park</th><td>380</td><td class="low">34%</td><td class="low">49%</td><td class="low">57%</td><td class="low">62%</td><td class="low">60%</td><td>70%</td><td class="low">65%</td><td>388</td><td class="low">Review</td></tr>
+                      <tr><th scope="row">Blair Reed</th><td>421</td><td class="low">56%</td><td class="low">66%</td><td>76%</td><td>81%</td><td>78%</td><td class="high">86%</td><td>82%</td><td>437</td><td>English 12</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Illustrative layout, not a live upload. BM = benchmark. Projections are illustrative only.</p>
+              </dialog>
               <a class="button button-navy" href="contact.html?demo=english" aria-label="Request a demonstration of English Progress Tracker">Request a Demonstration</a>
             </article>
             <article class="product" id="sol">
@@ -90,14 +150,29 @@
               <h3>SOL Assessment Data Analyzer</h3>
               <p>Turn item-level assessment exports into Excel reports that show where students need more practice.</p>
               <ul><li>Map columns from CSV or Excel files and calculate exact counts.</li><li>Compare teacher and group summaries without sending data to AI.</li></ul>
-              <details>
-                <summary>View sample: Item analysis</summary>
-                <table>
-                  <caption>Illustrative example with fictional data</caption>
-                  <thead><tr><th scope="col">Skill</th><th scope="col">Correct</th><th scope="col">Accuracy</th></tr></thead>
-                  <tbody><tr><td>Inference</td><td>18 of 24</td><td>75%</td></tr><tr><td>Main idea</td><td>21 of 24</td><td>87.5%</td></tr><tr><td>Text evidence</td><td>12 of 24</td><td>50%</td></tr></tbody>
-                </table>
-              </details>
+              <button type="button" class="report-open" aria-haspopup="dialog">View sample: Item analysis &nearr;</button>
+              <dialog class="report" aria-labelledby="sample-4">
+                <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
+                <h4 id="sample-4">Item analysis</h4>
+                <p>Algebra I  &middot;  Benchmark 2  &middot;  All groups</p>
+                <div class="metrics"><strong>25 students</strong><strong>200 responses</strong><strong>72% correct</strong></div>
+                <div class="sheet" tabindex="0" role="region" aria-label="Item analysis results">
+                  <table aria-label="Item analysis">
+                    <thead><tr><th scope="col">Item</th><th scope="col">Skill</th><th scope="col">Difficulty</th><th scope="col">Correct</th><th scope="col">Incorrect</th><th scope="col">Omitted</th><th scope="col">% correct</th><th scope="col">Follow-up</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">01</th><td>Slope from a graph</td><td>Low</td><td>23</td><td>2</td><td>0</td><td class="high">92%</td><td>Extend</td></tr>
+                      <tr><th scope="row">02</th><td>Rate of change</td><td>High</td><td>12</td><td>12</td><td>1</td><td class="low">48%</td><td class="low">Reteach</td></tr>
+                      <tr><th scope="row">03</th><td>Intercepts</td><td>Medium</td><td>18</td><td>7</td><td>0</td><td>72%</td><td>Practice</td></tr>
+                      <tr><th scope="row">04</th><td>Linear models</td><td>High</td><td>14</td><td>9</td><td>2</td><td class="low">56%</td><td class="low">Reteach</td></tr>
+                      <tr><th scope="row">05</th><td>Graphing</td><td>Low</td><td>22</td><td>3</td><td>0</td><td class="high">88%</td><td>Extend</td></tr>
+                      <tr><th scope="row">06</th><td>Substitution</td><td>Medium</td><td>19</td><td>6</td><td>0</td><td>76%</td><td>Practice</td></tr>
+                      <tr><th scope="row">07</th><td>Elimination</td><td>Medium</td><td>20</td><td>5</td><td>0</td><td>80%</td><td>Extend</td></tr>
+                      <tr><th scope="row">08</th><td>Systems in context</td><td>High</td><td>16</td><td>8</td><td>1</td><td class="low">64%</td><td>Practice</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Illustrative layout, not a live upload.</p>
+              </dialog>
               <a class="button button-navy" href="contact.html?demo=sol" aria-label="Request a demonstration of SOL Assessment Data Analyzer">Request a Demonstration</a>
             </article>
             <article class="product" id="grades">
@@ -105,14 +180,29 @@
               <h3>PowerSchool Grade Extractor</h3>
               <p>Convert a PowerSchool Student Schedule Listing PDF into a formatted Excel workbook on Windows.</p>
               <ul><li>Merge adjacent block periods and flag uncertain records for review.</li><li>Organize grades by subject and review grade distributions offline.</li></ul>
-              <details>
-                <summary>View sample: Schedule conversion</summary>
-                <table>
-                  <caption>Illustrative example with fictional data</caption>
-                  <thead><tr><th scope="col">Course</th><th scope="col">Periods</th><th scope="col">Worksheet</th></tr></thead>
-                  <tbody><tr><td>Algebra I</td><td>1–2</td><td>Math</td></tr><tr><td>Biology</td><td>3</td><td>Science</td></tr><tr><td>English 10</td><td>4</td><td>English</td></tr></tbody>
-                </table>
-              </details>
+              <button type="button" class="report-open" aria-haspopup="dialog">View sample: All grades &nearr;</button>
+              <dialog class="report" aria-labelledby="sample-5">
+                <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
+                <h4 id="sample-5">All grades</h4>
+                <p>Student Schedule Listing PDF  &middot;  Quarter 2</p>
+                <div class="metrics"><strong>8 course rows</strong><strong>3 blocks merged</strong><strong>1 needs review</strong></div>
+                <div class="sheet" tabindex="0" role="region" aria-label="All grades results">
+                  <table aria-label="All grades">
+                    <thead><tr><th scope="col">Student</th><th scope="col">Grade level</th><th scope="col">Period</th><th scope="col">Course</th><th scope="col">Teacher</th><th scope="col">Subject</th><th scope="col">Q2 grade</th><th scope="col">Import status</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Avery Bell</th><td>9</td><td>1-2</td><td>Algebra I</td><td>M. Ellis</td><td>Math</td><td class="high">86%</td><td>Merged</td></tr>
+                      <tr><th scope="row">Avery Bell</th><td>9</td><td>3</td><td>English 9</td><td>J. Rivera</td><td>English</td><td class="high">88%</td><td class="high">Matched</td></tr>
+                      <tr><th scope="row">Jordan Cole</th><td>10</td><td>2</td><td>Biology</td><td>K. James</td><td>Science</td><td>84%</td><td class="high">Matched</td></tr>
+                      <tr><th scope="row">Sam Davis</th><td>10</td><td>3-4</td><td>Geometry</td><td>L. Wood</td><td>Math</td><td class="high">96%</td><td>Merged</td></tr>
+                      <tr><th scope="row">Morgan Fox</th><td>11</td><td>3</td><td>English 11</td><td>J. Rivera</td><td>English</td><td>78%</td><td class="high">Matched</td></tr>
+                      <tr><th scope="row">Cameron Hall</th><td>11</td><td>4</td><td>Chemistry</td><td>K. James</td><td>Science</td><td class="high">92%</td><td class="high">Matched</td></tr>
+                      <tr><th scope="row">Riley Lane</th><td>11</td><td>1-2</td><td>Algebra II</td><td>M. Ellis</td><td>Math</td><td>74%</td><td>Merged</td></tr>
+                      <tr><th scope="row">Casey Park</th><td>12</td><td>4</td><td>Applied Topics</td><td>L. Wood</td><td>Unclassified</td><td class="low">66%</td><td class="low">Review</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Illustrative layout, not a live upload.</p>
+              </dialog>
               <a class="button button-navy" href="contact.html?demo=grades" aria-label="Request a demonstration of PowerSchool Grade Extractor">Request a Demonstration</a>
             </article>
           </div>

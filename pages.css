@@ -4,12 +4,24 @@
 .product { padding:26px; border:1px solid #cfdfef; border-top:4px solid #599bd2; border-radius:8px; background:white; }
 .product h3 { color:var(--navy); font-size:1.5rem; line-height:1.25; margin:0; }
 .product ul { padding-left:20px; }
-.product details { padding:14px 0; border-block:1px solid #dce6f1; margin:20px 0; }
-.product summary { color:#165988; cursor:pointer; font-weight:700; }
-.product table { width:100%; border-collapse:collapse; font-size:.9rem; overflow-wrap:anywhere; }
-.product caption { padding:12px 0; text-align:left; }
-.product :is(th,td) { padding:8px; text-align:left; border-bottom:1px solid #dce6f1; }
-.product th { background:#eaf4fc; color:var(--navy); }
+.report-open { display:block; width:100%; padding:14px; margin:20px 0; background:#edf6ff; color:#164d79; font:inherit; font-weight:700; border:1px solid #bcd9ee; border-radius:6px; cursor:pointer; }
+.report-open:hover { background:#d7ebfc; }
+.report { width:min(1140px,95vw); max-width:95vw; max-height:90dvh; padding:0; border:none; border-radius:8px; color:var(--navy); }
+.report::backdrop { background:#00152bbf; }
+.report form { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#102e50; color:white; padding:12px 4%; position:sticky; top:0; z-index:2; }
+.report button { background:white; border:none; padding:8px 14px; border-radius:5px; color:#102e50; cursor:pointer; font-weight:bold; }
+.report h4 { margin:20px 4% 0; font-size:1.35rem; }
+.report p { margin:6px 4% 16px; font-size:.9rem; }
+.metrics { margin:12px 4%; display:flex; flex-wrap:wrap; gap:6px; }
+.metrics strong { padding:6px 10px; background:#e5f3ff; font-size:.88rem; border-left:3px solid #478ac4; }
+.sheet { margin:16px 4%; overflow:auto; border:1px solid #cfdfef; }
+.sheet table { width:100%; border-collapse:separate; border-spacing:0; font-size:.86rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.sheet :is(th,td) { padding:10px; text-align:left; border:solid #dce6f1; border-width:0 1px 1px 0; }
+.sheet th { background:#214d77; color:white; }
+.sheet tr > :first-child { position:sticky; left:0; }
+.sheet tbody th, .sheet tr:nth-child(even) { background:#f1f6fb; color:#17365a; }
+.sheet .low { background:#ffead0; color:#803b09; }
+.sheet .high { background:#d7f5e6; color:#11583a; }
 .contact-form, .contact-form label, .contact-form select { min-width:0; max-width:100%; }
 @media(min-width:921px) { .philosophy-grid { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:800px) {
