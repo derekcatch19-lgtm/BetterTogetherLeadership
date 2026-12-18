@@ -810,27 +810,20 @@
                   Portable Full Install package. This includes the files needed
                   for a new portable installation.
                 </p>
-                <p>
-                  <strong>Existing schools:</strong> Download the Version 2.0
-                  RC8.32 Update package and follow the steps below. This package is
-                  for schools that already have the Graduation Intelligence
-                  Center installed.
-                </p>
-                <p><strong>RC8.32 update focus:</strong> Resolves transcript and score-history issues to support more accurate student records and graduation planning.</p>
+                <p><strong>Existing schools: Version 2.0 RC8.48 (Windows)</strong></p>
+                <p>This update supports separate student ID and STI imports, conflict review and cross-class merges. Do not install over a newer release. For shared installations, ask IT to update the server once.</p>
                 <ol class="update-steps">
-                  <li>Close the Graduation Intelligence Center and its black server window.</li>
-                  <li>Download the <strong>Version 2.0 RC8.32 Update for Existing Schools ZIP</strong>.</li>
-                  <li>Open the ZIP in File Explorer.</li>
-                  <li>Select everything inside with Ctrl+A.</li>
-                  <li>Drag those items into the existing Graduation Intelligence Center folder containing application, runtime, and school_data.</li>
-                  <li>Choose <strong>Replace the files in the destination</strong>.</li>
-                  <li>Do <strong>not</strong> delete or replace the school_data folder.</li>
-                  <li>Restart using <strong>Start Graduation Intelligence Center.bat</strong>.</li>
-                  <li>Open <strong>Release Notes</strong> and confirm the Version 2.0 RC8.32 release.</li>
+                  <li>Have everyone sign out and stop the GIC server window or service.</li>
+                  <li>Back up the entire installation, including <strong>school_data</strong>, to district-approved storage. Test on a separate copy before updating the original.</li>
+                  <li>Download the RC8.48 Existing-School Update ZIP below. Right-click it, choose <strong>Extract All</strong> and open <strong>Existing_Schools_Update</strong>.</li>
+                  <li>Run <strong>APPLY_UPDATE_NOW.bat</strong>. Once GIC is stopped, type <strong>I CLOSED IT</strong> when prompted.</li>
+                  <li>Paste the full path of the installation folder containing both <strong>application</strong> and <strong>school_data</strong>. Do not select either subfolder or the extracted update folder.</li>
+                  <li>Wait for <strong>UPDATE COMPLETE</strong>. Restart with the original launcher and confirm <strong>RC8.48</strong> in Release Notes.</li>
+                  <li>Check a few student profiles, grids and reports. If anything goes wrong, stop and contact IT before resuming data entry.</li>
                 </ol>
                 <div class="gic-video">
-                  <h5>How to Install a GIC Update</h5>
-                  <p>Watch this step-by-step walkthrough before updating an existing school installation.</p>
+                  <h5>Earlier GIC update walkthrough</h5>
+                  <p>For RC8.48, follow the written steps above. Do not drag and drop files into your installation.</p>
                   <div class="gic-video-frame">
                     <iframe
                       src="https://www.loom.com/embed/92ada2efc5464ac3a2ac070a9b9ca655"
@@ -853,7 +846,7 @@
                       Download Full Install
                     </button>
                     <button class="button button-navy" type="button" data-gic-download="update">
-                      Download Existing-School Update
+                      Download RC8.48 Existing-School Update
                     </button>
                   </div>
                   <h5>Guides &amp; Reference</h5>
@@ -870,7 +863,7 @@
                     </button>
                   </div>
                 </form>
-                <p class="access-note">Protected downloads: Version 2.0 RC8.32 Full Install and Version 2.0 RC8.32 Existing-School Update.</p>
+                <p class="access-note">Protected downloads: Version 2.0 RC8.32 Full Install and Version 2.0 RC8.48 Existing-School Update.</p>
               </article>
             </div>
           </section>

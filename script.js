@@ -70,7 +70,7 @@ const gicDownloadButtons = document.querySelectorAll("[data-gic-download]");
 
 const gicFilenameFallbacks = {
   "full-install": "GIC_2_0_RC8_32_Portable_Full_Install.zip",
-  update: "GIC_2_0_RC8_32_Update_Existing_Schools.zip",
+  update: "GIC_2_0_RC8_48_Existing_Schools_Update.zip",
   "user-guide": "Graduation Intelligence Center 2.0 Illustrated User Guide.pdf",
   "upload-cheat-sheet": "GIC School Upload Cheat Sheet.docx",
 };
