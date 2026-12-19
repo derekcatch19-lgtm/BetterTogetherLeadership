@@ -1,0 +1,62 @@
+.gic-gallery { background:#f4f8fc; border-bottom:1px solid #d4e5f4; }
+.report-gallery { display:grid; grid-template-columns:235px minmax(0,1fr); align-items:start; gap:32px; margin-top:28px; }
+.report-gallery [role=group] { display:grid; gap:8px; }
+.report-gallery button { display:flex; align-items:center; gap:12px; padding:16px 12px; background:white; border:1px solid #c2d7e8; color:var(--navy); font:inherit; font-weight:700; cursor:pointer; border-radius:6px; text-align:left; }
+.report-gallery button span { color:#28648c; font-size:.85rem; }
+.report-gallery button:hover { border-color:#146596; }
+.report-gallery button[aria-pressed=true] { background:#12365b; color:white; border-color:#12365b; }
+.report-gallery button[aria-pressed=true] span { color:#a5d6ff; }
+.report-gallery figure { margin:0; }
+.report-gallery .enlarge { display:block; cursor:zoom-in; }
+.report-gallery img { width:100%; height:auto; box-shadow:0 5px 18px #12365b1c; }
+.report-gallery figcaption { justify-content:flex-start; gap:8px 22px; margin-top:20px; }
+.report-gallery figcaption :is(strong,span) { width:100%; }
+.report-gallery figcaption strong { color:#12365b; font-size:1.22rem; }
+.report-gallery figcaption a { padding-block:10px; }
+@media(max-width:900px) {
+  .report-gallery { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .report-gallery [role=group] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .report-gallery button { font-size:.93rem; min-height:48px; padding:9px; }
+}
+@media(max-width:540px) {
+  .report-gallery button span { display:none; }
+}
+.gic-opening { background:#eaf4fc; border-bottom:1px solid #cbdfee; }
+.gic-opening .section-inner,.gic-section { padding-block:54px; }
+.gic-opening h1,.gic-section h2,.gic-section h3 { color:var(--navy); line-height:1.14; margin:0; text-wrap:balance; }
+.gic-opening h1 { font-size:3.25rem; }
+.gic-opening p:not(.eyebrow),.gic-section > p:not(.eyebrow) { max-width:740px; font-size:1.1rem; color:#354f66; }
+.gic-actions,figcaption,.filters { display:flex; align-items:center; flex-wrap:wrap; gap:14px 22px; }
+.gic-actions { margin-top:24px; }
+[data-page=gic] main a:not(.button) { color:#105684; font-weight:700; text-underline-offset:4px; }
+.gic-opening figure { margin:32px auto 0; max-width:940px; }
+.gic-opening iframe { width:100%; display:block; aspect-ratio:16/9; border:0; border-radius:8px; background:var(--navy); }
+figcaption { justify-content:space-between; margin-top:10px; font-size:.94rem; }
+.gic-section h2 { font-size:2.1rem; margin-bottom:20px; }
+.review-layout { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:24px; margin-top:26px; }
+.review-layout .sheet { margin:16px 0; }
+.filters { gap:8px; }
+.review-layout button { font:inherit; font-weight:bold; min-height:44px; cursor:pointer; color:#115681; border:none; background:transparent; text-decoration:underline; }
+.filters button { padding:8px 14px; border:1px solid #bcd4e7; border-radius:6px; text-decoration:none; }
+.review-layout button[aria-pressed=true] { color:white; background:#124e79; border-radius:5px; }
+.review-layout tbody th { padding:2px 5px; }
+.review-layout .sheet button { width:100%; text-align:left; }
+.sheet button:focus-visible { outline-offset:-4px; outline-color:#54a9e7; }
+.note { font-size:.9rem; color:#486078; }
+#profile { align-self:start; padding:24px; border-top:4px solid #418bc2; background:#eff7fe; }
+#profile h3 { font-size:1.6rem; }
+#profile p:not(.eyebrow) { margin:6px 0 18px; }
+.roles { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:28px; }
+.roles div { border-top:2px solid #77acd3; padding-top:20px; }
+.gic-section details { padding:16px 0; border-bottom:1px solid #cbdae7; }
+.gic-section summary { cursor:pointer; color:var(--navy); font-weight:bold; }
+@media(max-width:900px) {
+  .review-layout,.roles { grid-template-columns:minmax(0,1fr); }
+  .gic-opening h1 { font-size:2.4rem; }
+  .gic-opening .section-inner,.gic-section { padding-block:32px; }
+}
+@media(max-width:520px) {
+  .gic-opening h1 { font-size:2rem; }
+  .gic-section h2 { font-size:1.6rem; }
+  .filters button { padding-inline:8px; font-size:.9rem; }
+}

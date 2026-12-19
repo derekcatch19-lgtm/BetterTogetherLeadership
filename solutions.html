@@ -3,18 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>School Solutions | Better Together Leadership</title>
-    <meta
-      name="description"
-      content="Better Together Leadership helps school leaders build culture, use data, and apply AI through practical leadership systems."
-    />
+    <title>Graduation Intelligence Center & School Software | Better Together Leadership</title>
+    <meta name="description" content="Explore Virginia high school graduation tracking software for counselors, subject progress trackers, assessment analysis and PowerSchool grade tools.">
+    <link rel="canonical" href="https://bettertogetherleadership.org/solutions.html">
+    <meta property="og:title" content="Graduation Intelligence Center & School Software | Better Together Leadership">
+    <meta property="og:description" content="Explore Virginia high school graduation tracking software for counselors, subject progress trackers, assessment analysis and PowerSchool grade tools.">
+    <meta property="og:url" content="https://bettertogetherleadership.org/solutions.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://bettertogetherleadership.org/assets/speaker-reel.jpg">
+    <meta property="og:image:alt" content="Better Together Leadership with Derek Cantrell">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="pages.css">
   </head>
   <body data-page="solutions">
     <header class="site-header" id="top"></header>
     <script src="navigation.js"></script>
-    <main>
+    <main id="main" tabindex="-1">
       <section class="section section-muted">
         <div class="section-inner">
           <div class="section-heading">
@@ -22,15 +27,24 @@
             <h1 class="page-title">Better Together School Solutions</h1>
             <p>Built by a principal. Tested in a school. Designed for educators.</p>
             <p>From a senior’s graduation checklist to a department’s next data meeting, these six tools help school teams decide where to focus their time.</p>
-            <a class="button button-navy" href="portal.html#school-downloads">Participating school? Open Partner Portal</a>
+            <a class="returning" href="portal.html#portal-menu">Visit the Partner Portal</a>
           </div>
-          <div class="products">
             <article class="product" id="gic">
-              <p class="eyebrow">Counselors &amp; administrators</p>
-              <h3>Graduation Intelligence Center</h3>
-              <p>See which graduation requirements still need attention before a student’s next advising meeting.</p>
-              <ul><li>Review transcript credits, verified credits and credentials together.</li><li>Prepare a student checklist and identify retesting needs.</li></ul>
-              <button type="button" class="report-open" aria-haspopup="dialog">View sample: Senior class grid &nearr;</button>
+              <div class="gic-intro">
+              <p class="eyebrow">Featured solution for counselors and administrators</p>
+              <h2>Graduation Intelligence Center</h2>
+              <strong>Every Student. Every Requirement. One Clear Picture.</strong>
+              <p>Developed by a practicing high school principal. See which graduation requirements still need attention before a student’s next advising meeting.</p>
+              <ul id="gic-features"><li>Review transcript credits, verified credits and credentials together.</li><li>Prepare a student checklist and identify retesting needs.</li><li>Compare student readiness across a class grid.</li></ul>
+              <a class="button button-navy" href="contact.html?demo=gic">Request a Demonstration</a>
+              <p><a class="returning" href="gic.html">Watch the GIC walkthrough and explore sample records &rarr;</a></p>
+              </div>
+              <div class="gic-preview" id="gic-sample">
+                <p class="eyebrow">Fictional sample &middot; Grade 12</p>
+                <h3>Senior class grid</h3>
+                <p>Who still needs a verified credit? Who needs to retest? Review individual results alongside the rest of the class.</p>
+                <div class="sample-counts"><strong>8 seniors</strong><strong>5 SOLs complete</strong><strong>3 incomplete</strong></div>
+              <button type="button" class="report-open" aria-haspopup="dialog">Open Sample Senior Grid &nearr;</button>
               <dialog class="report" aria-labelledby="sample-0">
                 <form method="dialog"><strong>Sample report &middot; Fictional data</strong><button>Close</button></form>
                 <h4 id="sample-0">Senior class grid</h4>
@@ -53,11 +67,13 @@
                 </div>
                 <p>WD = Workplace Documents. BLW = Business Letter Writing. Student and counselor names and all results are fictional.</p>
               </dialog>
-              <a class="button button-navy" href="contact.html?demo=gic" aria-label="Request a demonstration of Graduation Intelligence Center">Request a Demonstration</a>
+              </div>
             </article>
+          <h2 class="tools-title">Progress trackers and data tools</h2>
+          <div class="products">
             <article class="product" id="math">
               <p class="eyebrow">Math teams</p>
-              <h3>Math Progress Tracker</h3>
+              <h2>Math Progress Tracker</h2>
               <p>Compare course grades with assessment growth to plan support and next-course recommendations.</p>
               <ul><li>Match imported rosters with historical SOL scores.</li><li>Follow pretests, benchmarks and grades by course or block.</li></ul>
               <button type="button" class="report-open" aria-haspopup="dialog">View sample: Algebra I · Block 1 &nearr;</button>
@@ -87,7 +103,7 @@
             </article>
             <article class="product" id="science">
               <p class="eyebrow">Science teams</p>
-              <h3>Science Progress Tracker</h3>
+              <h2>Science Progress Tracker</h2>
               <p>Track progress across science courses, including yearlong classes with different assessment schedules.</p>
               <ul><li>Import rosters and results from Excel or CSV.</li><li>Compare course assessments with historical SOL performance.</li></ul>
               <button type="button" class="report-open" aria-haspopup="dialog">View sample: Biology · Block 2 &nearr;</button>
@@ -117,7 +133,7 @@
             </article>
             <article class="product" id="english">
               <p class="eyebrow">English teams</p>
-              <h3>English Progress Tracker</h3>
+              <h2>English Progress Tracker</h2>
               <p>Bring reading and writing results together to plan Grade 11 end-of-course reading support.</p>
               <ul><li>Monitor English 9–12 and dual-enrollment courses.</li><li>Compare historical SOL results with current benchmarks and grades.</li></ul>
               <button type="button" class="report-open" aria-haspopup="dialog">View sample: English 11 · Block 3 &nearr;</button>
@@ -147,7 +163,7 @@
             </article>
             <article class="product" id="sol">
               <p class="eyebrow">Teachers &amp; PLCs</p>
-              <h3>SOL Assessment Data Analyzer</h3>
+              <h2>SOL Assessment Data Analyzer</h2>
               <p>Turn item-level assessment exports into Excel reports that show where students need more practice.</p>
               <ul><li>Map columns from CSV or Excel files and calculate exact counts.</li><li>Compare teacher and group summaries without sending data to AI.</li></ul>
               <button type="button" class="report-open" aria-haspopup="dialog">View sample: Item analysis &nearr;</button>
@@ -177,7 +193,7 @@
             </article>
             <article class="product" id="grades">
               <p class="eyebrow">Office &amp; instructional teams</p>
-              <h3>PowerSchool Grade Extractor</h3>
+              <h2>PowerSchool Grade Extractor</h2>
               <p>Convert a PowerSchool Student Schedule Listing PDF into a formatted Excel workbook on Windows.</p>
               <ul><li>Merge adjacent block periods and flag uncertain records for review.</li><li>Organize grades by subject and review grade distributions offline.</li></ul>
               <button type="button" class="report-open" aria-haspopup="dialog">View sample: All grades &nearr;</button>
@@ -209,15 +225,7 @@
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-      <div class="section-inner footer-inner">
-        <div class="footer-brand">
-          <img src="assets/better-together-leadership-logo.png" alt="Better Together Leadership logo" />
-          <p>&copy; 2026 Better Together Leadership. All rights reserved.</p>
-        </div>
-        <a href="#top">Back to top</a>
-      </div>
-    </footer>
+    <footer class="site-footer"></footer>
 
     <script src="script.js"></script>
   </body>

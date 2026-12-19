@@ -1,23 +1,3 @@
-// Mobile menu and same-page navigation helpers.
-const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelector("[data-nav-links]");
-
-if (navToggle && navLinks) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-      navToggle.setAttribute("aria-label", "Open navigation");
-    });
-  });
-}
-
 const toolToggles = document.querySelectorAll("[data-tool-toggle]");
 
 toolToggles.forEach((toggle) => {
@@ -44,7 +24,7 @@ toolToggles.forEach((toggle) => {
       panel.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
       toggle.textContent = toggle.dataset.openLabel || "Hide Resources";
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      panel.scrollIntoView({ behavior: "auto", block: "start" });
     }
   });
 });
@@ -224,7 +204,7 @@ if (toolSuiteAccessForm && toolSuiteStatus && toolSuiteLibrary) {
     toolSuiteLibrary.hidden = false;
     toolSuiteStatus.textContent = "Code entered. Choose a download to continue.";
     toolSuiteStatus.className = "access-status is-success";
-    toolSuiteLibrary.scrollIntoView({ behavior: "smooth", block: "start" });
+    toolSuiteLibrary.scrollIntoView({ behavior: "auto", block: "start" });
   });
 }
 
@@ -259,7 +239,7 @@ function openWorkshopSection(shouldScroll = true) {
   }
 
   if (shouldScroll) {
-    workshopSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    workshopSection.scrollIntoView({ behavior: "auto", block: "start" });
   }
 }
 
@@ -431,7 +411,7 @@ if (workshopAccessForm && workshopAccessStatus && workshopResourceLibrary) {
       workshopResourceLibrary.hidden = false;
       workshopAccessStatus.textContent = "Resources unlocked.";
       workshopAccessStatus.className = "access-status is-success";
-      workshopResourceLibrary.scrollIntoView({ behavior: "smooth", block: "start" });
+      workshopResourceLibrary.scrollIntoView({ behavior: "auto", block: "start" });
       return;
     }
 
@@ -512,7 +492,7 @@ if (galleryToggle && galleryWalk) {
       : "AI Gallery Walk";
 
     if (willOpen) {
-      galleryWalk.scrollIntoView({ behavior: "smooth", block: "start" });
+      galleryWalk.scrollIntoView({ behavior: "auto", block: "start" });
     }
   });
 }
@@ -575,20 +555,44 @@ stationTabs.forEach((tab) => {
 
 const contactForm = document.querySelector("[data-contact-form]");
 if (contactForm) {
-  const demo = new URLSearchParams(location.search).get("demo");
-  const option = [...contactForm.querySelectorAll("[data-demo]")].find(item => item.dataset.demo === demo);
-  if (option) {
-    option.selected = true;
-    contactForm.elements.message.placeholder = "What would you like to see during your demonstration?";
+  const query = new URLSearchParams(location.search);
+  const type = contactForm.elements.support_type;
+  const demo = [...type.options].find(o => o.dataset.demo === query.get("demo"));
+  const sessions = ["Better Together", "People Over Paperwork", "Paws and Pride"];
+  const session = query.get("session");
+  if (demo) demo.selected = true;
+  else if (query.has("workshop")) type.value = "Book a workshop";
+  else if (query.has("speaking")) type.value = "Speaking engagement";
+  if ((query.has("speaking") || query.has("workshop")) && /^[0-2]$/.test(session)) {
+    contactForm.elements.message.value = "I'd like to discuss booking " + sessions[session] + " for our team. ";
   }
-}
-if (contactForm && new URLSearchParams(location.search).has("speaking")) {
-  contactForm.elements.support_type.value = "Speaking engagement";
-  const session = new URLSearchParams(location.search).get("session");
-  const titles = ["Better Together", "People Over Paperwork", "Paws and Pride"];
-  if (/^[0-2]$/.test(session) && !contactForm.elements.message.value) {
-    contactForm.elements.message.value = "I'd like to discuss booking " + titles[session] + " for our team. ";
+  type.selectedOptions[0].defaultSelected = true;
+  function reflectInquiry() {
+    const selected = type.selectedOptions[0];
+    let title = "Schedule a Conversation";
+    let intro = "What would you like to change at your school? Share a little about your team and Derek will follow up to discuss next steps.";
+    let hint = "What would you like to discuss?";
+    if (selected.dataset.demo) {
+      title = "Request a " + selected.textContent.slice(6) + " Demonstration";
+      intro = selected.dataset.demo === "gic"
+        ? "Explore how your counselors can review credits, retesting needs and graduation readiness. Tell Derek who will attend and what you would like to see."
+        : "Tell Derek how your team works today and which parts of the tool you would like to see.";
+      hint = "What would you like to see during your demonstration?";
+    } else if (type.value === "Speaking engagement") {
+      title = "Book Derek to Speak";
+      intro = "Tell Derek about your audience, event date and the message you want participants to take home.";
+      hint = "Event, location, estimated audience and preferred topic";
+    } else if (type.value === "Book a workshop") {
+      title = "Request a Workshop";
+      intro = "Share your professional learning goals, preferred dates and group size so Derek can tailor the session to your team.";
+      hint = "Workshop topic, participants and preferred format";
+    }
+    document.querySelector("#contact h1").textContent = title;
+    document.querySelector("#contact .section-lede").textContent = intro;
+    contactForm.elements.message.placeholder = hint;
   }
+  reflectInquiry();
+  type.addEventListener("change", reflectInquiry);
 }
 
 function revealBookmark() {
@@ -652,6 +656,7 @@ if (contactForm && formStatus) {
       }
 
       contactForm.reset();
+      contactForm.elements.support_type.value = payload.support_type;
       formStatus.textContent = result.message || "Thanks. Your message has been sent.";
       formStatus.className = "form-status is-success";
     } catch (error) {
